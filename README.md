@@ -1,15 +1,43 @@
 # Jstn OS
 
-Jstn OS (*just an OS*) is an experimental phone interface for the **LilyGO T-Deck Pro**.
-It runs on the ESP32-S3 and uses the board’s physical keyboard, touchscreen
-and 240 × 320 e-paper display. The shell, storage logic and app controllers
-also run on a host computer for testing.
+Jstn OS (*just an OS*) is an open-source project to build **one lightweight
+operating environment for IoT devices, phones and desktops**.
+
+The idea is to **write a Jstn app once** and use it wherever Jstn OS runs.
+On a desktop, Jstn OS would run on top of Linux so you could use those
+same apps alongside your existing Linux applications.
+
+[Roadmap](#roadmap) · [Get the source](#get-the-source) · [Build for the T-Deck Pro](#build-for-the-t-deck-pro) · [Try the Linux preview](docs/desktop-preview.md)
+
+## What works today
+
+We started with a minimalist phone on the **LilyGO T-Deck Pro**. The
+experimental firmware runs on the ESP32-S3 and uses a physical keyboard,
+touchscreen and 240 × 320 e-paper display. The Linux preview runs the
+same interface in a window with keyboard and mouse input.
+
+Try **Extras → Dice**. Tap the die on the phone or click it in the Linux
+window. Both use the same code to [roll the die](firmware/src/apps/dice.h)
+and [draw the result](firmware/src/apps/dice_view.h).
 
 | Home | Quick settings | Wi-Fi |
 | --- | --- | --- |
 | ![Home screen with six visible apps](docs/version-4-ad-hoc-mobile-improvements/home-first.png) | ![Notification shade with radio controls](docs/version-4-ad-hoc-mobile-improvements/chat-shade.png) | ![Wi-Fi networks and signal levels](docs/version-4-ad-hoc-mobile-improvements/wifi.png) |
 
 These previews use synthetic data. Features vary by build profile.
+
+## Roadmap
+
+| Area | Today | Where we're headed |
+| --- | --- | --- |
+| Mobile and IoT devices | [T-Deck Pro firmware](firmware/README.md) | Bring Jstn OS to other handhelds like the T-Deck Pro and to small IoT devices with different displays and controls. |
+| Jstn apps | A [shared runtime](docs/runtime-extraction.md) for built-in apps | Give developers a common way to draw screens, handle input and save data so they can build an app for multiple devices. |
+| Linux desktop | A [windowed preview](docs/desktop-preview.md) and [experimental Raspberry Pi tooling](products/pi3b-plus/README.md) | Build a desktop environment where you can launch and switch between Jstn apps and native Linux applications. |
+
+Imagine a single Jstn timer app. On an IoT device, it could run in
+firmware and start with a physical button. On a phone, you'd tap the
+screen. On a desktop, you could keep the timer open beside your Linux
+browser.
 
 ## Get the source
 
