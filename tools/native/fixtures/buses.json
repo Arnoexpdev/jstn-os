@@ -1,0 +1,21 @@
+{
+  "reference": "Actual pre-003-13 startup/display/power and source-extracted SD functions, synthetic SDK boundary",
+  "scenarios": {
+    "startup": {
+      "sha256": "1f4106d1434dc4b6a6717c32680d52fd5b94ef1ed949a4843808f0a35e4c06e2",
+      "lines": 36
+    },
+    "power": {
+      "sha256": "16bb70a982b1437743e7f43220c762cc6ee041337faab7d016f878d1a23582ad",
+      "lines": 224
+    },
+    "storage": {
+      "sha256": "73905f66fabfb76cb1c0083cdf54792f5b9efec11ad45a844e8eb4cf35f6b494",
+      "lines": 141
+    },
+    "fixture": {
+      "sha256": "79906eb94a3c625883683e29208fc04c08ffdbf47c02c9bf79ea1d7bcbc8e53c",
+      "lines": 143
+    }
+  }
+}

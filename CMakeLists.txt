@@ -1,0 +1,76 @@
+cmake_minimum_required(VERSION 3.20)
+
+if(CMAKE_SOURCE_DIR STREQUAL CMAKE_BINARY_DIR)
+  message(FATAL_ERROR "Use a separate build directory: cmake -S . -B build/native")
+endif()
+
+project(AtlasOSNativeTests LANGUAGES C CXX)
+
+set(CMAKE_CXX_STANDARD 11)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+if(NOT CMAKE_CONFIGURATION_TYPES AND NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE Debug CACHE STRING "Native build configuration" FORCE)
+endif()
+
+include(CTest)
+option(ATLAS_ENABLE_SANITIZERS "Preserve the baseline suites' sanitizer modes" ON)
+
+include(cmake/PortableTargets.cmake)
+if(BUILD_TESTING)
+  include(cmake/HostTests.cmake)
+endif()
+include(cmake/LegacyBlob.cmake)
+include(cmake/TransactionalFiles.cmake)
+include(cmake/RecordServices.cmake)
+include(cmake/PrivateStorage.cmake)
+include(cmake/ShellHarness.cmake)
+include(cmake/ProductBindings.cmake)
+include(cmake/Keyboard.cmake)
+include(cmake/Touch.cmake)
+include(cmake/Buses.cmake)
+include(cmake/Modem.cmake)
+include(cmake/RuntimeReplay.cmake)
+atlas_finalize_boundaries()
+
+add_library(atlas_framebuffer STATIC tools/native/raster/framebuffer.cpp)
+target_link_libraries(atlas_framebuffer PUBLIC atlas_shell)
+target_include_directories(atlas_framebuffer PUBLIC tools/native/raster)
+
+if(BUILD_TESTING)
+  add_executable(atlas_internet tools/native/internet_test.cpp)
+  target_link_libraries(atlas_internet PRIVATE atlas_runtime atlas_framebuffer atlas_blob_fixture)
+  target_compile_options(atlas_internet PRIVATE -Wall -Wextra -Werror -UNDEBUG)
+  if(ATLAS_ENABLE_SANITIZERS)
+    target_compile_options(atlas_internet PRIVATE -fsanitize=address,undefined,bounds -fno-sanitize-recover=all)
+    target_link_options(atlas_internet PRIVATE -fsanitize=address,undefined,bounds -fno-sanitize-recover=all)
+  endif()
+  add_dependencies(atlas_native_tests atlas_internet)
+  add_test(NAME internet COMMAND atlas_internet)
+
+  add_executable(atlas_pixels tools/native/pixels.cpp)
+  target_link_libraries(atlas_pixels PRIVATE atlas_framebuffer atlas_blob_fixture)
+  add_dependencies(atlas_native_tests atlas_pixels)
+  add_test(NAME power_art COMMAND "${Python3_EXECUTABLE}" -B
+    "${PROJECT_SOURCE_DIR}/tools/native/power_art.py")
+  add_test(NAME pixels COMMAND "${Python3_EXECUTABLE}" -B
+    "${PROJECT_SOURCE_DIR}/tools/native/check_pixels.py" "$<TARGET_FILE:atlas_pixels>")
+
+  add_executable(atlas_view_trace tools/native/view_trace.cpp)
+  target_link_libraries(atlas_view_trace PRIVATE atlas_shell atlas_blob_fixture)
+  add_executable(atlas_viewport tools/native/viewport_test.cpp)
+  target_link_libraries(atlas_viewport PRIVATE atlas_shell atlas_blob_fixture)
+  target_compile_options(atlas_viewport PRIVATE -UNDEBUG)
+  add_test(NAME viewport COMMAND atlas_viewport)
+  add_dependencies(atlas_native_tests atlas_view_trace atlas_viewport)
+  add_test(NAME view_trace COMMAND "${Python3_EXECUTABLE}" -B
+    "${PROJECT_SOURCE_DIR}/tools/native/check_view.py" "$<TARGET_FILE:atlas_view_trace>")
+endif()
+
+option(ATLAS_DESKTOP "Build Linux SDL2 desktop preview" OFF)
+if(ATLAS_DESKTOP)
+  add_subdirectory(tools/native/desktop)
+endif()
+
+include(cmake/ProductBoundaries.cmake)

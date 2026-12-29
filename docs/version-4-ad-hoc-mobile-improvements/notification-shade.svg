@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1104" height="1592" viewBox="0 0 552 796" role="img" aria-labelledby="title desc">
+  <title id="title">Atlas OS notification shade proposal</title>
+  <desc id="desc">Four monochrome 240 by 320 mockups. Home has a one-line clock.
+  The shade shows Thursday, 24 December 2026, Power, separate Wi-Fi, Bluetooth and
+  Cellular switches and two unread messages. Turning each radio off leaves the
+  unread count intact. Power opens Sleep and Shut down. All values are examples.</desc>
+  <style>
+    text { font: 10px "Courier New", monospace; fill: currentColor }
+    .large { font: bold 19px "Courier New", monospace }
+    .bold { font-weight: bold }
+    .heading { font: bold 11px Helvetica, sans-serif; letter-spacing: 1px; fill: #203c3d }
+    .number { font: bold 10px Helvetica, sans-serif; fill: #23746a }
+    .note { font: 11px Helvetica, sans-serif; fill: #395655 }
+    .line { fill: none; stroke: currentColor; stroke-width: 1; shape-rendering: crispEdges }
+    .mark { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round }
+    .ink { fill: currentColor }
+    .selected { color: white }
+    .end { text-anchor: end }
+  </style>
+  <defs>
+    <!-- All screen coordinates use the 240 × 320 panel grid. -->
+    <g id="mail" class="ink">
+      <path fill-rule="evenodd" d="M0 0h16v12H0z M2 2h12v8H2z"/>
+      <path class="mark" d="M1 1l7 5 7-5"/>
+    </g>
+    <path id="wifi" class="mark" d="M1 5Q9.5-2 18 5 M4 8Q9.5 3 15 8 M7 11Q9.5 9 12 11 M9.5 13v2"/>
+    <path id="bt" class="mark" d="M1 4l10 9-5 4V1l5 4-10 9"/>
+    <path id="bars" class="ink" d="M0 12h3v4H0z M4 9h3v7H4z M8 6h3v10H8z M12 3h3v13h-3z"/>
+    <path id="five" class="ink" d="M16 0h3v16h-3z"/>
+    <g id="slash">
+      <path d="M0 0l14 14" stroke="white" stroke-width="4"/>
+      <path d="M0 0l14 14" stroke="black" stroke-width="2"/>
+    </g>
+    <g id="bar">
+      <rect width="240" height="320" fill="white"/>
+      <!-- 12:28, with a vertically centered clock and no calendar line. -->
+      <g transform="translate(12 8)" fill-rule="evenodd">
+        <path d="M5 0h2v14H5V3L2 5V3z"/>
+        <path id="two" d="M11 0h6v1h1v6h-2v1h-2v2h-2v2h6v2h-8v-5h2V7h2V6h2V2h-6V1h1z"/>
+        <path d="M20 3h2v2h-2z M20 9h2v2h-2z"/>
+        <use xlink:href="#two" x="14"/>
+        <path d="M35 0h6v1h1v5h-1v2h1v5h-1v1h-6v-1h-1V8h1V6h-1V1h1z M36 2h4v4h-4z M36 8h4v4h-4z"/>
+      </g>
+      <use xlink:href="#mail" x="61" y="9"/>
+      <use xlink:href="#bars" x="105" y="7"/>
+      <use xlink:href="#wifi" x="130" y="8"/>
+      <use xlink:href="#bt" x="154" y="6"/>
+      <text x="197" y="19" class="bold end" style="font-size:12px">82%</text>
+      <path fill-rule="evenodd" d="M201 8h25v14h-25z M203 10h21v10h-21z M226 12h2v6h-2z"/>
+      <rect x="204" y="11" width="16" height="8"/>
+      <path class="line" d="M12 30.5h216"/>
+    </g>
+    <g id="online">
+      <use xlink:href="#bar"/>
+      <rect x="121" y="21" width="2" height="2"/>
+    </g>
+    <g id="offline">
+      <use xlink:href="#bar"/>
+      <use xlink:href="#five" x="105" y="7"/>
+      <use xlink:href="#slash" x="108" y="8"/>
+      <use xlink:href="#slash" x="132" y="8"/>
+      <use xlink:href="#slash" x="153" y="8"/>
+    </g>
+    <rect id="app" x="12.5" y=".5" width="215" height="31" class="line"/>
+    <rect id="row" x="12.5" y=".5" width="215" height="39" class="line"/>
+    <rect id="focus" x="12" width="216" height="40" fill="black"/>
+    <g id="on">
+      <text x="182" y="24" class="bold end">On</text>
+      <rect x="190.5" y="12.5" width="26" height="15" rx="7.5" class="line"/>
+      <circle cx="209" cy="20" r="5" class="ink"/>
+    </g>
+    <g id="off">
+      <text x="182" y="24" class="bold end">Off</text>
+      <rect x="190.5" y="12.5" width="26" height="15" rx="7.5" class="line"/>
+      <circle cx="198" cy="20" r="5" class="ink"/>
+    </g>
+    <g id="shade">
+      <text x="12" y="49">Thursday</text>
+      <text x="12" y="72" class="large">24 Dec 2026</text>
+      <g id="power-button">
+        <rect x="166.5" y="39.5" width="61" height="35" class="line"/>
+        <path d="M181 49v9 M177 52a7 7 0 1 0 8 0" class="mark"/>
+        <text x="193" y="61" class="bold">Power</text>
+      </g>
+      <text x="12" y="92" class="bold">Quick settings</text>
+      <path d="M106 88.5h122" class="line"/>
+      <text x="12" y="251" class="bold">Notifications</text>
+      <path d="M100 247.5h128" class="line"/>
+      <use xlink:href="#mail" x="23" y="262"/>
+      <text x="52" y="272">2 unread messages</text>
+      <g id="close-button">
+        <use xlink:href="#app" y="284"/>
+        <path d="M97 302l4-4 4 4" class="mark"/>
+        <text x="112" y="304">Close</text>
+      </g>
+    </g>
+    <g id="wifi-label">
+      <use xlink:href="#wifi" x="22" y="12"/>
+      <text x="52" y="24" class="bold">Wi-Fi</text>
+    </g>
+    <g id="bt-label">
+      <use xlink:href="#bt" x="25" y="11"/>
+      <text x="52" y="24" class="bold">Bluetooth</text>
+    </g>
+    <g id="cell-label">
+      <use xlink:href="#bars" x="22" y="12"/>
+      <use xlink:href="#five" x="22" y="12"/>
+      <text x="52" y="17" class="bold">Cellular</text>
+    </g>
+  </defs>
+  <rect width="552" height="796" fill="#e6eeec"/>
+  <g id="home" transform="translate(24 42)">
+    <text y="-15" class="number">01</text>
+    <text x="23" y="-15" class="heading">HOME</text>
+    <use xlink:href="#online"/>
+    <text x="12" y="54" class="large">Atlas OS 001</text>
+    <text x="12" y="68">Touch or W/S + Enter</text>
+    <use xlink:href="#app" y="77"/>
+    <text x="23" y="97">Messages</text>
+    <use xlink:href="#app" y="119"/>
+    <text x="23" y="139">Contacts</text>
+    <rect x="12" y="161" width="216" height="32"/>
+    <text x="23" y="181" class="selected">Settings</text>
+    <use xlink:href="#app" y="203"/>
+    <text x="23" y="223">Phone</text>
+    <use xlink:href="#app" y="245"/>
+    <text x="23" y="265">Notes</text>
+    <text x="12" y="303">Tap the bar for quick settings</text>
+    <text y="344" class="note">Tap the bar or press Q on Home.</text>
+  </g>
+  <g id="open" transform="translate(288 42)">
+    <text y="-15" class="number">02</text>
+    <text x="23" y="-15" class="heading">NOTIFICATION SHADE</text>
+    <use xlink:href="#online"/>
+    <use xlink:href="#shade"/>
+    <g transform="translate(0 102)" class="selected">
+      <use xlink:href="#focus"/><use xlink:href="#wifi-label"/><use xlink:href="#on"/>
+    </g>
+    <g transform="translate(0 148)">
+      <use xlink:href="#row"/><use xlink:href="#bt-label"/><use xlink:href="#on"/>
+    </g>
+    <g transform="translate(0 194)">
+      <use xlink:href="#row"/><use xlink:href="#cell-label"/><use xlink:href="#on"/>
+      <text x="52" y="31">LTE 4/5</text>
+    </g>
+    <text y="344" class="note">Power sits beside the date.</text>
+  </g>
+  <g id="off-example" transform="translate(24 430)">
+    <text y="-15" class="number">03</text>
+    <text x="23" y="-15" class="heading">AFTER THREE TAPS</text>
+    <use xlink:href="#offline"/>
+    <use xlink:href="#shade"/>
+    <g transform="translate(0 102)">
+      <use xlink:href="#row"/><use xlink:href="#wifi-label"/><use xlink:href="#off"/>
+    </g>
+    <g transform="translate(0 148)">
+      <use xlink:href="#row"/><use xlink:href="#bt-label"/><use xlink:href="#off"/>
+    </g>
+    <g transform="translate(0 194)" class="selected">
+      <use xlink:href="#focus"/><use xlink:href="#cell-label"/><use xlink:href="#off"/>
+      <text x="52" y="31">Calls and SMS off</text>
+    </g>
+    <text y="344" class="note">Each switch keeps its own setting.</text>
+  </g>
+  <g id="power-menu" transform="translate(288 430)">
+    <text y="-15" class="number">04</text>
+    <text x="23" y="-15" class="heading">POWER MENU</text>
+    <use xlink:href="#offline"/>
+    <text x="12" y="56">&lt; Back</text>
+    <text x="83" y="56" class="bold">Power</text>
+    <text x="12" y="95">Battery 82%</text>
+    <text x="12" y="115">Supply</text><text x="60" y="115">Battery</text>
+    <text x="12" y="135">Charge</text><text x="60" y="135">Idle</text>
+    <rect x="12.5" y="164.5" width="215" height="33" class="line"/>
+    <text x="22" y="185">Sleep</text>
+    <rect x="12.5" y="211.5" width="215" height="33" class="line"/>
+    <text x="22" y="232">Shut down</text>
+    <text y="344" class="note">Shut down still asks for confirmation.</text>
+  </g>
+</svg>

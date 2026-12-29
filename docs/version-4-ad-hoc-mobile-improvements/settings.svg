@@ -1,0 +1,265 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1600" height="2176" viewBox="0 0 800 1088" role="img" aria-labelledby="title desc">
+  <title id="title">AtlasOS mobile Settings proposal</title>
+  <desc id="desc">Nine 240 by 320 sketches showing Home, Settings, Cellular, Date and Time,
+  manual editing, Hardware Diagnostics, radio controls, Battery and System Statistics. All readings are examples.</desc>
+  <style>
+    text { font: 10px "Courier New", monospace; fill: currentColor }
+    .bold { font-weight: bold }
+    .big { font: bold 18px "Courier New", monospace }
+    .time { font: bold 15px "Courier New", monospace }
+    .selected { color: white }
+    .edge { fill: none; stroke: currentColor; stroke-width: 1 }
+    .icon { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round }
+    .solid { fill: currentColor }
+    .caption { font: bold 10px sans-serif; letter-spacing: 1.5px; fill: #445558 }
+  </style>
+  <defs>
+    <g id="screen">
+      <rect width="240" height="320" fill="white"/>
+      <text x="12" y="15" class="time">02:10</text>
+      <text x="15" y="26">17 Dec</text>
+      <path class="icon" d="M62 10h14v10H62z M62 10l7 6 7-6"/>
+      <path d="M105 19h3v4h-3z M109 16h3v7h-3z M113 13h3v10h-3z M117 10h3v13h-3z M121 21h3v2h-3z"/>
+      <path class="icon" d="M131 11q9-8 18 0 M134 15q6-5 12 0 M137 19q3-3 6 0 M140 22v1
+        M155 11l9 9-5 4V7l5 4-9 9 M154 8l12 14"/>
+      <text x="176" y="19" class="bold">82%</text>
+      <path class="icon" d="M202 9h23v12h-23z M227 13v4"/>
+      <rect x="204" y="11" width="16" height="8"/>
+      <path d="M12 30.5H228" class="edge"/>
+    </g>
+    <g id="back">
+      <use xlink:href="#screen"/>
+      <text x="12" y="56">&lt; Back</text>
+    </g>
+    <rect id="row" x="12.5" y=".5" width="215" height="31" class="edge"/>
+    <rect id="focus" x="12" width="216" height="32"/>
+    <path id="go" d="M211 12l4 4-4 4" class="icon"/>
+    <path id="cell" d="M0 12h3v4H0z M4 9h3v7H4z M8 5h3v11H8z M12 1h3v15h-3z" class="solid"/>
+    <path id="wireless" d="M1 5Q8-1 15 5 M3 8Q8 4 13 8 M5 11Q8 9 11 11 M8 14v.5" class="icon"/>
+    <path id="battery" d="M1 4h12v8H1z M15 7v2 M4 7v2 M7 7v2" class="icon"/>
+    <g id="calendar" class="icon">
+      <path d="M6 14H1V3h12v3 M1 6h10 M4 1v3 M10 1v3"/>
+      <circle cx="11.5" cy="11.5" r="3.8"/>
+      <path d="M11.5 9.5v2l1 1"/>
+    </g>
+    <path id="chart" d="M1 1v14h14 M4 12V8 M8 12V3 M12 12V6" class="icon"/>
+    <path id="tool" d="M1 13l6-6a5 5 0 0 1 6-6l-3 3 2 2 3-3a5 5 0 0 1-6 6l-6 6z" class="icon"/>
+  </defs>
+  <rect width="800" height="1088" fill="#e6eceb"/>
+  <g transform="translate(20 32)">
+    <text y="-9" class="caption">01   HOME</text>
+    <use xlink:href="#screen"/>
+
+    <text x="12" y="54" class="big">Atlas OS 001</text>
+    <text x="12" y="68">Touch or W/S + Enter</text>
+    <rect x="166.5" y="37.5" width="61" height="33" class="edge"/>
+    <text x="182" y="58">Power</text>
+    <g transform="translate(0 77)">
+      <use xlink:href="#row"/>
+      <text x="23" y="20">Messages</text>
+    </g>
+    <g transform="translate(0 119)">
+      <use xlink:href="#row"/>
+      <text x="23" y="20">Contacts</text>
+    </g>
+    <g transform="translate(0 161)" class="selected">
+      <use xlink:href="#focus"/>
+      <text x="23" y="20">Settings</text>
+    </g>
+    <g transform="translate(0 203)">
+      <use xlink:href="#row"/>
+      <text x="23" y="20">Phone</text>
+    </g>
+    <g transform="translate(0 245)">
+      <use xlink:href="#row"/>
+      <text x="23" y="20">Notes</text>
+    </g>
+  </g>
+  <g transform="translate(280 32)">
+    <text y="-9" class="caption">02   SETTINGS</text>
+    <use xlink:href="#back"/>
+    <text x="83" y="56" class="bold">Settings</text>
+    <g transform="translate(0 77)">
+      <use xlink:href="#row"/>
+      <use xlink:href="#cell" x="22" y="8"/>
+      <text x="48" y="20">Cellular</text>
+      <use xlink:href="#go"/>
+    </g>
+    <g transform="translate(0 114)">
+      <use xlink:href="#row"/>
+      <use xlink:href="#wireless" x="22" y="8"/>
+      <text x="48" y="20">Wi-Fi &amp; Bluetooth</text>
+      <use xlink:href="#go"/>
+    </g>
+    <g transform="translate(0 151)">
+      <use xlink:href="#row"/>
+      <use xlink:href="#battery" x="22" y="8"/>
+      <text x="48" y="20">Battery</text>
+      <use xlink:href="#go"/>
+    </g>
+    <g transform="translate(0 188)" class="selected">
+      <use xlink:href="#focus"/>
+      <use xlink:href="#calendar" x="22" y="8"/>
+      <text x="48" y="20">Date &amp; Time</text>
+      <use xlink:href="#go"/>
+    </g>
+    <g transform="translate(0 225)">
+      <use xlink:href="#row"/>
+      <use xlink:href="#chart" x="22" y="8"/>
+      <text x="48" y="20">System Statistics</text>
+      <use xlink:href="#go"/>
+    </g>
+    <g transform="translate(0 262)">
+      <use xlink:href="#row"/>
+      <use xlink:href="#tool" x="22" y="8"/>
+      <text x="48" y="20">Hardware Diagnostics</text>
+      <use xlink:href="#go"/>
+    </g>
+  </g>
+  <g transform="translate(540 32)">
+    <text y="-9" class="caption">03   CELLULAR</text>
+    <use xlink:href="#back"/>
+    <text x="83" y="56" class="bold">Cellular</text>
+    <text x="12" y="96" class="big">Registered</text>
+    <text x="12" y="125">SIM</text><text x="227" y="125" text-anchor="end" class="bold">Ready</text>
+    <text x="12" y="146">Network</text><text x="227" y="146" text-anchor="end" class="bold">LTE</text>
+    <text x="12" y="167">Signal</text><text x="227" y="167" text-anchor="end" class="bold">4 / 5</text>
+    <text x="12" y="188">Calls</text><text x="227" y="188" text-anchor="end" class="bold">Supported</text>
+    <g transform="translate(0 208)" class="selected">
+      <use xlink:href="#focus"/>
+      <text x="23" y="20">SMS</text>
+      <text x="216" y="20" class="bold" text-anchor="end">On</text>
+    </g>
+    <text x="12" y="259">Send and receive texts.</text>
+    <text x="12" y="282">Calls and automatic time can</text>
+    <text x="12" y="295">use cellular when SMS is off.</text>
+  </g>
+  <g transform="translate(20 390)">
+    <text y="-9" class="caption">04   DATE &amp; TIME</text>
+    <use xlink:href="#back"/>
+    <text x="83" y="56" class="bold">Date &amp; Time</text>
+    <text x="12" y="94" class="big">17 Dec 2026</text>
+    <text x="12" y="119" class="big">02:10</text>
+    <text x="12" y="150">Source</text><text x="227" y="150" text-anchor="end" class="bold">Network</text>
+    <text x="12" y="171">Offset</text><text x="227" y="171" text-anchor="end" class="bold">UTC +05:30</text>
+    <g transform="translate(0 195)">
+      <use xlink:href="#row"/>
+      <text x="23" y="20">Automatic</text>
+      <text x="216" y="20" class="bold" text-anchor="end">On</text>
+    </g>
+    <g transform="translate(0 232)" class="selected">
+      <use xlink:href="#focus"/>
+      <text x="23" y="20">Edit date &amp; time</text>
+      <use xlink:href="#go"/>
+    </g>
+    <text x="12" y="285">Saving a manual change turns</text>
+    <text x="12" y="298">Automatic off.</text>
+  </g>
+  <g transform="translate(280 390)">
+    <text y="-9" class="caption">05   MANUAL ENTRY</text>
+    <use xlink:href="#back"/>
+    <text x="83" y="56" class="bold">Edit date &amp; time</text>
+    <text x="12" y="90">Date (DD/MM/YYYY)</text>
+    <g transform="translate(0 99)" class="selected">
+      <use xlink:href="#focus"/>
+      <text x="23" y="20">17/12/2026</text>
+    </g>
+    <text x="12" y="155">Time (24 hours)</text>
+    <g transform="translate(0 164)">
+      <use xlink:href="#row"/>
+      <text x="23" y="20">02:10</text>
+    </g>
+    <g transform="translate(0 218)">
+      <use xlink:href="#row"/>
+      <text x="23" y="20">Apply</text>
+    </g>
+    <text x="12" y="276">Alt + digits to type</text>
+    <text x="12" y="290">Back to cancel</text>
+  </g>
+  <g transform="translate(540 390)">
+    <text y="-9" class="caption">06   HARDWARE DIAGNOSTICS</text>
+    <use xlink:href="#back"/>
+    <text x="83" y="56" class="bold">Hardware Diagnostics</text>
+    <g transform="translate(0 77)">
+      <use xlink:href="#row"/>
+      <text x="23" y="20">Touch test</text>
+      <use xlink:href="#go"/>
+    </g>
+    <g transform="translate(0 114)" class="selected">
+      <use xlink:href="#focus"/>
+      <text x="23" y="20">Keyboard test</text>
+      <use xlink:href="#go"/>
+    </g>
+    <g transform="translate(0 151)">
+      <use xlink:href="#row"/>
+      <text x="23" y="20">Input test</text>
+      <use xlink:href="#go"/>
+    </g>
+    <g transform="translate(0 188)">
+      <use xlink:href="#row"/>
+      <text x="23" y="20">Cellular test</text>
+      <use xlink:href="#go"/>
+    </g>
+  </g>
+  <g transform="translate(20 748)">
+    <text y="-9" class="caption">07   WI-FI &amp; BLUETOOTH</text>
+    <use xlink:href="#back"/>
+    <text x="83" y="56" class="bold">Wi-Fi &amp; Bluetooth</text>
+    <g transform="translate(0 77)" class="selected">
+      <use xlink:href="#focus"/>
+      <text x="23" y="20">Wi-Fi</text>
+      <text x="216" y="20" class="bold" text-anchor="end">On</text>
+    </g>
+    <text x="23" y="126">Saved setting</text>
+    <text x="216" y="126" text-anchor="end">On</text>
+    <g transform="translate(0 147)">
+      <use xlink:href="#row"/>
+      <text x="23" y="20">Bluetooth</text>
+      <text x="216" y="20" class="bold" text-anchor="end">Off</text>
+    </g>
+    <text x="23" y="196">Saved setting</text>
+    <text x="216" y="196" text-anchor="end">Off</text>
+    <text x="12" y="240">These switches control power.</text>
+    <text x="12" y="255">Connecting and pairing are</text>
+    <text x="12" y="270">unavailable.</text>
+  </g>
+  <g transform="translate(280 748)">
+    <text y="-9" class="caption">08   BATTERY</text>
+    <use xlink:href="#back"/>
+    <text x="83" y="56" class="bold">Battery</text>
+    <text x="12" y="96" class="big">82%</text>
+    <text x="12" y="127">Power source</text>
+    <text x="227" y="127" text-anchor="end" class="bold">Battery</text>
+    <text x="12" y="149">Charging</text>
+    <text x="227" y="149" text-anchor="end" class="bold">Idle</text>
+    <g transform="translate(0 180)" class="selected">
+      <use xlink:href="#focus"/>
+      <text x="23" y="20">Battery saver</text>
+      <text x="216" y="20" class="bold" text-anchor="end">Off</text>
+    </g>
+    <text x="12" y="237">Battery saver checks the level</text>
+    <text x="12" y="252">every 10 seconds instead of</text>
+    <text x="12" y="267">every 2.5 seconds while awake.</text>
+  </g>
+  <g transform="translate(540 748)">
+    <text y="-9" class="caption">09   SYSTEM STATISTICS</text>
+    <use xlink:href="#back"/>
+    <text x="83" y="56" class="bold">System Statistics</text>
+    <text x="12" y="83">Internal heap (ESP32-S3)</text>
+    <text x="12" y="98">127840 / 245760 bytes free</text>
+    <text x="12" y="113">Shared NVS storage</text>
+    <text x="12" y="128">182 / 378 entries free</text>
+    <text x="12" y="149">Battery: 82%</text>
+    <text x="12" y="164">Battery power / Idle / 4.0 V</text>
+    <text x="12" y="185">Wi-Fi: On  Bluetooth: Off</text>
+    <text x="12" y="200">LTE: Registered  Signal: 4/5</text>
+    <text x="12" y="215">Modem: A7682E  SIM: Ready</text>
+    <text x="12" y="236">Display: 240 x 320 e-paper</text>
+    <text x="12" y="251">Touch: Ready</text>
+    <text x="12" y="266">Keyboard: Ready</text>
+    <text x="12" y="281">Motion readings: Unavailable</text>
+    <text x="12" y="296">microSD and haptics: Unavailable</text>
+    <text x="12" y="311">PSRAM: Unavailable</text>
+  </g>
+</svg>

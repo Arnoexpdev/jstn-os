@@ -1,0 +1,50 @@
+{
+  "reference": "Actual pre-003-12 touch.cpp, synthetic Wire/IRQ boundary",
+  "before_source_sha256": "7dfbce75a8150c38aad1c321571b5aba25bb2751d69bd1cb67de5c60fb572e9e",
+  "scenarios": {
+    "setup-fail-1": {
+      "sha256": "edf69541c5e872d1a400b04b895e1b5428d7c2fc16d929aeaaa5636e65c7918e",
+      "lines": 14
+    },
+    "setup-fail-2": {
+      "sha256": "ebcf4e951042a5aabfcf74592765a694529cdbcd0a40d3902f00211698a0e40b",
+      "lines": 17
+    },
+    "setup-fail-3": {
+      "sha256": "6a81b93d8243f029196aa7ab067759363f7aa931be145b411d328865d5720de6",
+      "lines": 20
+    },
+    "setup-fail-4": {
+      "sha256": "f0df2e31871fbc75dd7a26a01983cc91c83225a52ba193490bdc89fee4a0089b",
+      "lines": 23
+    },
+    "setup-fail-5": {
+      "sha256": "9a0bbfa2b9d2d6f63877559c1f39a9644e0dfe9cb82fe60c1d727f6ca1f55d2d",
+      "lines": 26
+    },
+    "info-errors": {
+      "sha256": "a683ca4849c64c0aa3065f926971c1be0ce0724d554d15766cc96d59fe1ab07f",
+      "lines": 179
+    },
+    "ignored-write": {
+      "sha256": "d5476b163d603a485209aa9af2672b518e72a338ec29171660f44006f6eeea43",
+      "lines": 97
+    },
+    "coordinates": {
+      "sha256": "3c11f99b606e82799dd58a2d3a74d07ff9a4bf7a707d909653918179d12cfb55",
+      "lines": 1446
+    },
+    "malformed": {
+      "sha256": "245e4444496c9ca02349462ad2c2314b986487692d2f46c0d023f109c554578b",
+      "lines": 4109
+    },
+    "io-errors": {
+      "sha256": "5db92349dc7eb05c17bba73a83029a91bfd46d61cc8aa0d5eb04594ab5cad456",
+      "lines": 141
+    },
+    "irq-lifecycle": {
+      "sha256": "2aaf5648415b13bc3007f3bb4802176991e809c54b9a29a86695f20440a0a377",
+      "lines": 226
+    }
+  }
+}

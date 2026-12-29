@@ -1,0 +1,43 @@
+# Logical snapshots and scripted completions, no raster or physical panel.
+boot unavailable
+frame submit full
+press DOWN
+press ENTER
+frame submit partial
+frame take
+expect frame.id 2
+expect frame.page Contacts
+expect frame.full 1
+press BACK
+expect page Home
+expect frame.page Contacts
+frame finish complete 2
+expect frame.result complete
+expect frame.terminal_ok 0
+frame submit sleep
+expect frame.id 3
+frame submit partial
+expect frame.id 0
+frame take
+frame finish busy-timeout 3
+expect frame.result busy-timeout
+expect frame.terminal_ok 0
+frame finish busy-missing 3
+expect frame.terminal_ok 0
+frame finish complete 2
+expect frame.terminal_ok 0
+frame finish complete 3
+expect frame.terminal_ok 1
+advance 60000
+frame finish complete 3
+expect frame.terminal_ok 0
+frame finish deadline 3
+expect frame.result deadline
+# Synthetic 32-bit frame timestamp wrap while the fixture uptime stays 64-bit.
+advance 4234960
+frame submit sleep
+frame take
+advance 20
+frame finish complete 4
+expect frame.terminal_ok 1
+expect now_ms 4294980

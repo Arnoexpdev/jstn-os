@@ -1,0 +1,31 @@
+# Apply date and time in one step and cross leap day without a modem.
+boot unavailable
+tap 20 170
+expect page Settings
+tap 20 190
+expect page Date & Time
+tap 20 245
+expect page Edit date & time
+press ENTER
+text 28022028
+press ENTER
+press ENTER
+text 2359
+press ENTER
+press ENTER
+service time
+expect page Date & Time
+service status
+expect status.first 23:59 28/02/2028  Cell off
+advance 59999
+service status
+expect status.first 23:59 28/02/2028  Cell off
+advance 1
+service status
+expect status.first 00:00 29/02/2028  Cell off
+advance 86400000
+service status
+expect status.first 00:00 01/03/2028  Cell off
+boot unavailable
+service status
+expect status.first --:--  Cell off

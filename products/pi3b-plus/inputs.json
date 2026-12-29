@@ -1,0 +1,14 @@
+{
+  "product": {
+    "atlas.service": "3977726e7ca22d5fe18fd16d405070604278384be134a564538498700aff9024",
+    "atlas-console.service": "092820dfc46ed624007fdeb6aa37416f9a9a073d6535553eb88540ef599e1593",
+    "atlas-journal.conf": "b86aaef6227a5824e04d89c3ce772d8479fadd5e6a1e13d908cce627bfd5f7cc",
+    "atlas.conf": "8122d1876275c3cc51367649fd4fb9028f8cf605d6e9b69358c18f887cf025b8",
+    "runtime.lock.json": "e682be09421408cc44930fa749fae5f71c511fc96a3ae9148f414802b6879406",
+    "builder-packages.lock": "551be1835bc66765d49149311fb89e5bfb200f9089b8b79158b7bc670a22b48a",
+    "Dockerfile": "ba0bdde1b9630fbaeb7f284e59b57a83c786ae2db73b55853f4c5eed238bcee0",
+    "image.py": "7af6f242a44faf7addbceb96664917e31b22c6856fc52008dc97f76b59f2b673",
+    "bundle.py": "14684a03e44cdb4e73ac96b78788756620a84962263a9e84046835bef28798ef",
+    "console.sh": "baddbfa2418cd1b27f6dc0ff1f4987184aa52715bcfc1d63576b7caf941cce51"
+  }
+}

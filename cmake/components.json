@@ -1,0 +1,656 @@
+{
+  "schema": 1,
+  "contract_revision": "v4-standby-r1",
+  "components": {
+    "atlas_domain": {
+      "kind": "pure",
+      "sources": [
+        "power/battery.cpp",
+        "radio/radio.cpp",
+        "time/time.cpp"
+      ],
+      "headers": [
+        "power/battery.h",
+        "power/gauge.h",
+        "power/quiesce.h",
+        "radio/radio.h",
+        "radio/adapter.h",
+        "time/time.h",
+        "power/suspend.h"
+      ],
+      "requires": [],
+      "link_symbols": {
+        "power/battery.cpp": "&power::batterySnapshot",
+        "radio/radio.cpp": "&radio::label",
+        "time/time.cpp": "&clocksvc::setTime"
+      }
+    },
+    "atlas_modem_protocol": {
+      "kind": "pure",
+      "sources": [
+        "cellular/cellular.cpp",
+        "cellular/bench_observation.cpp",
+        "cellular/modem_clock.cpp"
+      ],
+      "headers": [
+        "cellular/cellular.h",
+        "cellular/bench_observation.h",
+        "cellular/modem_clock.h",
+        "cellular/reconnect.h",
+        "cellular/modem_port.h",
+        "cellular/transaction.h"
+      ],
+      "requires": [],
+      "link_symbols": {
+        "cellular/cellular.cpp": "&cellular::Session::tick",
+        "cellular/bench_observation.cpp": "&cellular::classifyVoice",
+        "cellular/modem_clock.cpp": "&cellular::decodeNetworkTime"
+      }
+    },
+    "atlas_telephony": {
+      "kind": "pure",
+      "sources": [
+        "cellular/call_state.cpp",
+        "cellular/phone_state.cpp",
+        "cellular/wake_reconciliation.cpp"
+      ],
+      "headers": [
+        "cellular/call_state.h",
+        "cellular/phone_state.h",
+        "cellular/wake_reconciliation.h"
+      ],
+      "requires": [
+        "atlas_modem_protocol",
+        "atlas_record_codecs"
+      ],
+      "link_symbols": {
+        "cellular/call_state.cpp": "&cellular::CallStateService::observe",
+        "cellular/phone_state.cpp": "&cellular::PhoneState::request",
+        "cellular/wake_reconciliation.cpp": "&cellular::reconcileWake"
+      }
+    },
+    "atlas_input": {
+      "kind": "pure",
+      "sources": [
+        "shell/input_dispatch.cpp"
+      ],
+      "headers": [
+        "shell/input_dispatch.h"
+      ],
+      "requires": [],
+      "link_symbols": {
+        "shell/input_dispatch.cpp": "&shell::InputDispatcher::pushKey"
+      }
+    },
+    "atlas_diagnostics": {
+      "kind": "pure",
+      "sources": [
+        "diagnostics/log.cpp",
+        "diagnostics/crash_report.cpp",
+        "diagnostics/runtime_metrics.cpp"
+      ],
+      "headers": [
+        "diagnostics/log.h",
+        "diagnostics/crash_report.h",
+        "diagnostics/runtime_metrics.h",
+        "diagnostics/provider.h"
+      ],
+      "requires": [],
+      "link_symbols": {
+        "diagnostics/log.cpp": "&diagnostics::Log::record",
+        "diagnostics/crash_report.cpp": "&diagnostics::formatCrashLine",
+        "diagnostics/runtime_metrics.cpp": "&diagnostics::formatTiming"
+      }
+    },
+    "atlas_hal": {
+      "kind": "contract",
+      "sources": [],
+      "headers": [
+        "os/hal/files.h",
+        "records/files.h"
+      ],
+      "requires": [],
+      "note": "Neutral virtual transactional Files contract and old-path forwarding header."
+    },
+    "atlas_blob": {
+      "kind": "contract",
+      "sources": [],
+      "headers": [
+        "os/hal/blob_store.h",
+        "os/hal/storage_capacity.h"
+      ],
+      "requires": [],
+      "note": "Existing keyed blob functions and capacity DTO; backend selected by product/fixture link."
+    },
+    "atlas_legacy_data": {
+      "kind": "service",
+      "sources": [
+        "contacts/contacts.cpp",
+        "messages/history.cpp",
+        "settings/settings.cpp"
+      ],
+      "headers": [
+        "contacts/contacts.h",
+        "contacts/number_match.h",
+        "messages/history.h",
+        "settings/settings.h"
+      ],
+      "requires": [
+        "atlas_blob",
+        "atlas_domain",
+        "atlas_record_codecs"
+      ],
+      "note": "Existing portable legacy load/save service through the neutral blob contract."
+    },
+    "atlas_messages": {
+      "kind": "service",
+      "sources": [
+        "messages/sms_service.cpp"
+      ],
+      "headers": [
+        "messages/sms_service.h"
+      ],
+      "requires": [
+        "atlas_legacy_data",
+        "atlas_record_types",
+        "atlas_sms_protocol"
+      ],
+      "note": "Existing SMS controller retains legacy and abstract SmsRecords modes; transport/runtime composition remains later cards."
+    },
+    "atlas_a7682e": {
+      "kind": "service",
+      "sources": [
+        "cellular/controller.cpp"
+      ],
+      "headers": [
+        "cellular/packet.h",
+        "cellular/controller.h"
+      ],
+      "requires": [
+        "atlas_modem_protocol",
+        "atlas_telephony",
+        "atlas_messages"
+      ],
+      "note": "Single AT stream controller. Port injected during product setup."
+    },
+    "atlas_migration": {
+      "kind": "service",
+      "sources": [
+        "records/migration.cpp"
+      ],
+      "headers": [
+        "records/migration.h"
+      ],
+      "requires": [
+        "atlas_hal",
+        "atlas_legacy_data",
+        "atlas_record_store",
+        "atlas_record_wire"
+      ],
+      "note": "Portable migration/marker service with explicit legacy blob contract binding at product/fixture link."
+    },
+    "atlas_archive": {
+      "kind": "pure",
+      "sources": [
+        "archive/archive.cpp",
+        "diagnostics/export.cpp"
+      ],
+      "headers": [
+        "archive/archive.h",
+        "diagnostics/export.h"
+      ],
+      "requires": [
+        "atlas_hal",
+        "atlas_record_wire"
+      ],
+      "note": "Existing archive/export engines through abstract Files/Source only; still fixture/probe scope, no product integration.",
+      "link_symbols": {
+        "archive/archive.cpp": "&archive::Archive::copy",
+        "diagnostics/export.cpp": "&diagnostics::exportSummary"
+      }
+    },
+    "atlas_shell": {
+      "kind": "service",
+      "sources": [
+        "shell/shell.cpp",
+        "shell/statistics.cpp",
+        "shell/status.cpp",
+        "shell/contact_actions.cpp"
+      ],
+      "headers": [
+        "shell/shell.h",
+        "shell/statistics.h",
+        "shell/status.h",
+        "shell/status_view.h",
+        "shell/shade_view.h",
+        "shell/settings_view.h",
+        "shell/call_view.h",
+        "shell/power_view.h",
+        "shell/power_art.h",
+        "shell/render_queue.h",
+        "apps/diagnostics_menu.h",
+        "apps/conversation_index.h",
+        "apps/conversations.h",
+        "apps/conversation_view.h",
+        "online/wifi.h",
+        "online/wifi_view.h",
+        "online/model.h",
+        "online/view.h",
+        "apps/dice.h",
+        "apps/dice_view.h",
+        "apps/gadget.h",
+        "apps/gadget_app.h",
+        "apps/gadget_view.h",
+        "maps/model.h",
+        "maps/nmea.h",
+        "maps/view.h",
+        "maps/engine.h",
+        "maps/service.h",
+        "apps/notes.h",
+        "apps/notes_view.h",
+        "apps/notes_store.h",
+        "shell/paint.h",
+        "shell/viewport.h",
+        "shell/view.h",
+        "shell/render_worker.h"
+      ],
+      "requires": [
+        "atlas_blob",
+        "atlas_domain",
+        "atlas_legacy_data",
+        "atlas_modem_protocol",
+        "atlas_sms_protocol",
+        "atlas_telephony"
+      ],
+      "note": "Portable shell, app state, layout and painter contracts."
+    },
+    "atlas_posix_files": {
+      "kind": "provider",
+      "sources": [
+        "platforms/common/posix/record_files.cpp"
+      ],
+      "headers": [
+        "platforms/common/posix/record_files.h"
+      ],
+      "requires": [
+        "atlas_hal"
+      ],
+      "system_headers": [
+        "fcntl.h",
+        "sys/stat.h",
+        "unistd.h"
+      ],
+      "note": "ESP VFS provider using POSIX operations, separate from Linux private files."
+    },
+    "atlas_record_types": {
+      "kind": "contract",
+      "sources": [],
+      "headers": [
+        "contacts/types.h",
+        "messages/types.h",
+        "cellular/call_types.h",
+        "records/types.h",
+        "messages/sms_records.h"
+      ],
+      "requires": [],
+      "note": "Existing neutral data layouts/limits, separated from legacy load/save and call controller declarations."
+    },
+    "atlas_record_codecs": {
+      "kind": "pure",
+      "sources": [
+        "contacts/codec.cpp",
+        "messages/codec.cpp",
+        "cellular/call_codec.cpp"
+      ],
+      "headers": [
+        "contacts/codec.h",
+        "contacts/validation.h",
+        "messages/codec.h",
+        "messages/codec_detail.h",
+        "cellular/call_codec.h",
+        "records/codecs.h"
+      ],
+      "requires": [
+        "atlas_record_types"
+      ],
+      "link_symbols": {
+        "contacts/codec.cpp": "&contacts::validFields",
+        "messages/codec.cpp": "&messages::validMessage",
+        "cellular/call_codec.cpp": "&cellular::validCall"
+      }
+    },
+    "atlas_record_store": {
+      "kind": "pure",
+      "sources": [
+        "records/store.cpp",
+        "records/tombstones.cpp"
+      ],
+      "headers": [
+        "records/store.h",
+        "records/tombstones.h",
+        "records/inbox.h",
+        "records/sms_records.h"
+      ],
+      "requires": [
+        "atlas_hal",
+        "atlas_record_codecs",
+        "atlas_record_types",
+        "atlas_record_wire"
+      ],
+      "link_symbols": {
+        "records/store.cpp": "&records::MessageStore::verify",
+        "records/tombstones.cpp": "&records::Tombstones::contains"
+      },
+      "note": "Bounded stores/Inbox/tombstones/adapter depend only on pure codecs and abstract Files/SmsRecords contracts."
+    },
+    "atlas_record_wire": {
+      "kind": "contract",
+      "sources": [],
+      "headers": [
+        "records/file.h",
+        "records/wire.h"
+      ],
+      "requires": [
+        "atlas_hal"
+      ],
+      "note": "Unchanged file transaction helper and wire primitives, separated from codec/model/Store templates."
+    },
+    "atlas_sms_protocol": {
+      "kind": "pure",
+      "sources": [
+        "messages/sms_pdu.cpp"
+      ],
+      "headers": [
+        "messages/sms_pdu.h"
+      ],
+      "requires": [
+        "atlas_record_types"
+      ],
+      "link_symbols": {
+        "messages/sms_pdu.cpp": "&messages::encodeSubmit"
+      },
+      "note": "Existing PDU protocol codec, independent of legacy persistence/controller."
+    },
+    "atlas_linux_files": {
+      "kind": "provider",
+      "sources": [
+        "platforms/linux/private_files.cpp"
+      ],
+      "headers": [
+        "platforms/linux/private_files.h"
+      ],
+      "requires": [
+        "atlas_hal"
+      ],
+      "system_headers": [
+        "fcntl.h",
+        "sys/file.h",
+        "sys/stat.h",
+        "unistd.h"
+      ],
+      "note": "Private fd-relative host provider; excluded from ESP profiles. Final path ownership reviewed in 003-29."
+    },
+    "atlas_linux_blob": {
+      "kind": "provider",
+      "sources": [
+        "platforms/linux/blob_store.cpp"
+      ],
+      "headers": [
+        "platforms/linux/blob_store.h"
+      ],
+      "requires": [
+        "atlas_linux_files",
+        "atlas_blob"
+      ],
+      "note": "Explicit link/binding of private host persistence, never linked with memory or NVS providers."
+    },
+    "atlas_keyboard_input": {
+      "kind": "contract",
+      "sources": [],
+      "headers": [
+        "os/hal/keyboard.h"
+      ],
+      "requires": [],
+      "note": "Unchanged keyboard Event, held-edge tracking and Enter/Space wrap-safe wake sequence."
+    },
+    "atlas_tca8418": {
+      "kind": "contract",
+      "sources": [],
+      "headers": [
+        "drivers/tca8418/keyboard.h"
+      ],
+      "requires": [
+        "atlas_keyboard_input"
+      ],
+      "note": "Statically bound portable FIFO/decode/drain/ack protocol, board supplies mapping and native adapter retains pinned Adafruit operations."
+    },
+    "atlas_touch_input": {
+      "kind": "contract",
+      "sources": [],
+      "headers": [
+        "os/hal/touch.h"
+      ],
+      "requires": [],
+      "note": "Existing unchanged Point DTO; platform compatibility API retained."
+    },
+    "atlas_cst66xx": {
+      "kind": "contract",
+      "sources": [],
+      "headers": [
+        "drivers/cst66xx/report.h",
+        "drivers/cst66xx/protocol.h"
+      ],
+      "requires": [
+        "atlas_touch_input"
+      ],
+      "note": "Pure bounded report decoder and static narrow Wire-compatible protocol; ESP owns ISR/reset/pending/availability."
+    },
+    "atlas_spi_lease": {
+      "kind": "contract",
+      "sources": [],
+      "headers": [
+        "os/hal/spi_lease.h"
+      ],
+      "requires": [],
+      "note": "Existing narrow noncopyable begin/end transaction RAII; never wrap SDK-owned SD transactions or whole panel BUSY."
+    },
+    "atlas_storage_probe": {
+      "kind": "contract",
+      "sources": [],
+      "headers": [
+        "os/storage/probe.h"
+      ],
+      "requires": [
+        "atlas_spi_lease"
+      ],
+      "note": "Existing pure erased/read-burst helpers and compatible BusLease alias; no storage probe runtime or physical I/O."
+    },
+    "atlas_runtime": {
+      "kind": "service",
+      "sources": [],
+      "headers": [
+        "online/http.h",
+        "online/history.h",
+        "online/wifi_service.h",
+        "online/service.h",
+        "os/runtime.h",
+        "apps/settings_contacts.h",
+        "apps/message_actions.h",
+        "apps/compose.h",
+        "apps/entry.h",
+        "apps/history.h",
+        "apps/telephony.h",
+        "apps/phone.h",
+        "os/power_coordinator.h",
+        "apps/gadget_runtime.h"
+      ],
+      "requires": [
+        "atlas_telephony",
+        "atlas_shell",
+        "atlas_input",
+        "atlas_domain",
+        "atlas_diagnostics",
+        "atlas_modem_protocol",
+        "atlas_hal",
+        "atlas_messages",
+        "atlas_record_types"
+      ],
+      "note": "Shared cooperative runtime, power coordinator and app controllers over static bindings."
+    }
+  },
+  "contracts": [
+    {
+      "path": "shell/input_dispatch.h",
+      "sha256": "e413784dc6601abbde115fba15ccb0408907c40264784d4b0401af450856d23f"
+    },
+    {
+      "path": "power/quiesce.h",
+      "sha256": "f22d98d39ed1379b0bbc45b7fbcc475aa58d6da54819716daaf7748e9da35ca8"
+    },
+    {
+      "path": "os/hal/files.h",
+      "sha256": "c5b3eb592978b72895bf5acf71d4fc5505b0d4831041b4037a132f1f733d6a10"
+    },
+    {
+      "path": "os/hal/blob_store.h",
+      "sha256": "7c51ccf8be23da76c2a5247f728c095f7ec43e0d0d7b16347c37faa731252e08"
+    },
+    {
+      "path": "os/hal/storage_capacity.h",
+      "sha256": "f9529b50dd62ba311de1f76db33dbe1a4d8672c8f4c5036fcc324246831c7c16"
+    },
+    {
+      "path": "cellular/cellular.h",
+      "sha256": "8229119b69e7bc81f9f4073072871e68586fc838ab196e2b5469111182e00cae"
+    },
+    {
+      "path": "radio/radio.h",
+      "sha256": "08e27bf11512ed87f0d09785dc533a469843c4db06699342283da2606065eef6"
+    },
+    {
+      "path": "contacts/types.h",
+      "sha256": "38dec14de26358197b0691ac50dd0528fbb0a3cdd311ddb8799727d612ac7913"
+    },
+    {
+      "path": "messages/types.h",
+      "sha256": "dcfaf2771e9a636d3a4ff75e87bd34e0b174945c160f5ef13a2917361c97b72c"
+    },
+    {
+      "path": "cellular/call_types.h",
+      "sha256": "312862a75fe482457a79b4640da834071c3b82743d68b02bceee5e26c33008d5"
+    },
+    {
+      "path": "records/types.h",
+      "sha256": "e11247b5da90251167c708a4f158e548d85cf41ddb867e748d8fa57dc93f1b83"
+    },
+    {
+      "path": "contacts/codec.h",
+      "sha256": "5803f09da0473a5942a6853967bff873c885f8c36969dac2309b3e9ccf72b263"
+    },
+    {
+      "path": "messages/codec.h",
+      "sha256": "7ead4a272b4942aaa8007e2260caee4e8352a809ea1da3d0568b504bba365631"
+    },
+    {
+      "path": "cellular/call_codec.h",
+      "sha256": "024be34fe25f6793cb7d73db0bfe7a4a26ebeb75e54e53533156fe07d227be52"
+    },
+    {
+      "path": "records/codecs.h",
+      "sha256": "5ef62ab38430678b5d903a417c2ccbbb80cd5194999fda62e1fad6993f62f08c"
+    },
+    {
+      "path": "messages/sms_records.h",
+      "sha256": "7caab0f012edd8510de76c6fba6ba3e86490efadb3b54f91070c8bcead637283"
+    },
+    {
+      "path": "os/hal/keyboard.h",
+      "sha256": "bafe7b666f7b6e70ee49ac8f14f2228237e0f08ffa0e99b6cdbe425bb60cabc5"
+    },
+    {
+      "path": "drivers/tca8418/keyboard.h",
+      "sha256": "43cd75aaa2c9496498330587e27bc40acb5c5dad4d773c03ea47b8cfb6155052"
+    },
+    {
+      "path": "os/hal/touch.h",
+      "sha256": "b021dea21ccae278210ba03476cc7320bf97ae8c0a397bcc01eaf58f033fdc96"
+    },
+    {
+      "path": "drivers/cst66xx/report.h",
+      "sha256": "230cec0f34d3a4d3f66d856b848f8e5218e1d6e5f73e0e3fa7fa1e992ba6c0b8"
+    },
+    {
+      "path": "drivers/cst66xx/protocol.h",
+      "sha256": "8ff316d6664735d06a941f6bf9f201ea6590f223ba4e624df1abcd5eca28387d"
+    },
+    {
+      "path": "os/hal/spi_lease.h",
+      "sha256": "e993ab5ca807103138c95dddaee1f2477b3d609cc6f587d83b1d25be9756cfee"
+    },
+    {
+      "path": "os/storage/probe.h",
+      "sha256": "32fa8cceea3b7abe33ee902ddbfb9e9039f0034c26af5e81f5d67ff1da1cf77b"
+    },
+    {
+      "path": "os/runtime.h",
+      "sha256": "8599c1cbdf11b77f67d6370972f94d58e86ffee3128e80f6d556d8c5b5791ccd"
+    },
+    {
+      "path": "shell/paint.h",
+      "sha256": "af1758029c233a2e4169c87e4458c65bd9c8de3ec0c9c7b407a02a886a3211d7"
+    },
+    {
+      "path": "shell/power_view.h",
+      "sha256": "28adbe0f1532175aad0948aad024bbc869f99aed32020431db6cadca13e816de"
+    },
+    {
+      "path": "shell/call_view.h",
+      "sha256": "8001da891e52c8df624bcdeb97cf193c63e599677f1ba7f7803743e45b5c722d"
+    },
+    {
+      "path": "shell/status_view.h",
+      "sha256": "aa49f4b66e939814e5d1f9e3003cd233a1d8aee8985021c437e71c716e430230"
+    },
+    {
+      "path": "shell/viewport.h",
+      "sha256": "3b4cd9203f1690ccd0c9c9ebec61f759c006f274b78f316e75cc8a9352b7110d"
+    },
+    {
+      "path": "shell/render_queue.h",
+      "sha256": "47f93d6d7daed6cc34c744a301af83a03aea666d7514353a51e978d919f24f16"
+    },
+    {
+      "path": "shell/view.h",
+      "sha256": "7a80b32fd477a8ce06d1c1ca872d630ba524e7f20a6d4aad8ea02406ab15ac43"
+    },
+    {
+      "path": "shell/render_worker.h",
+      "sha256": "2100367ddc7ad06d72050f9f12c303c6ab7596f7167e73abf5f4975900179473"
+    },
+    {
+      "path": "power/suspend.h",
+      "sha256": "4525bbc65eecb01a45c49cc799d89972dc1a186fd730e2c0c9dd1b639d22415f"
+    },
+    {
+      "path": "os/power_coordinator.h",
+      "sha256": "2439bf47b494fb0c775891286bee8e088a2d67af37ba8914e70cc73d86a84afa"
+    },
+    {
+      "path": "shell/settings_view.h",
+      "sha256": "32e108a2a935365756ac75e5688c36826a745551b4e4cbb65d6ea2dfc048f4e4"
+    },
+    {
+      "path": "shell/shade_view.h",
+      "sha256": "d922f1ae1c8a3a85f6f0e4beef49f7fd0aeb517349614dcd1d97f618591280c6"
+    }
+  ],
+  "include_exceptions": [],
+  "test_only_transitions": [],
+  "provider_tests": [
+    {
+      "target": "atlas_test_storage",
+      "path": "platform/nvs_store.cpp",
+      "note": "Permanent ESP adapter unit test with private fake SDK; not a core include exception or neutral backend."
+    }
+  ]
+}

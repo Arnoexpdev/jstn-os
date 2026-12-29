@@ -1,0 +1,46 @@
+# Only synthetic unavailable modem completions; no real send or fake success.
+boot unavailable
+press ENTER
+expect generation 1
+press n
+expect page New SMS
+text +12025550101
+press ENTER
+text hello
+press ENTER
+press ENTER
+expect compose.pending 1
+compose begin
+expect compose.sending 1
+compose result 0
+expect compose.accepted 0
+expect compose.sending 1
+press BACK
+expect page New SMS
+compose result 1
+expect compose.accepted 1
+expect compose.sending 0
+expect compose.feedback Fixture: modem unavailable
+compose result 1
+expect compose.accepted 0
+press BACK
+press s
+press ENTER
+press BACK
+expect page Home
+press ENTER
+expect generation 3
+press n
+text +12025550101
+press ENTER
+text second
+press ENTER
+press ENTER
+compose begin
+compose result 1
+expect compose.accepted 0
+expect compose.sending 1
+expect compose.body second
+compose result 3
+expect compose.accepted 1
+expect compose.sending 0

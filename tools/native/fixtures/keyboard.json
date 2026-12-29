@@ -1,0 +1,47 @@
+{
+  "reference": "003-D06: pre-003-11 traces with bounded FIFO drain, interrupt clear and matrix readback replacing each vendor flush",
+  "scenarios": {
+    "begin-failure": {
+      "sha256": "0fe2f70c7cfc49ebef2bc0371077216c45afb2316ba6f4e776f21951da41ded7",
+      "lines": 3
+    },
+    "matrix-failure": {
+      "sha256": "4ae8a80897264679e01833621feaaf07c0a22dcc4a40adc5c39b49fc08ee94be",
+      "lines": 4
+    },
+    "mapping-plain": {
+      "sha256": "8ce729c593030586117cdb94b46812c0cb84cea3ec66ade6d3041c3c84018e0c",
+      "lines": 1556
+    },
+    "mapping-alt": {
+      "sha256": "e7364a482daacca46a4ef9bb6b3dc674c26281f34cb87dcd96098c99fd7959fc",
+      "lines": 2327
+    },
+    "mapping-symbol": {
+      "sha256": "33910753fda96718e3422790338d45958e3fdbae134063694b73ab99503b2231",
+      "lines": 1559
+    },
+    "mapping-both": {
+      "sha256": "5eca8a0a0cbf8e65e049da663f3a24c073ea0d673259186dffbb3af377138622",
+      "lines": 2330
+    },
+    "held-modifiers": {
+      "sha256": "68adf4b82323d162651d14404b95077e852a32b2524ef0756baa9ff28694c285",
+      "lines": 83
+    },
+    "drain-ack": {
+      "sha256": "c8e35298b3ec24f320c158793149d7627c59b8adb649664df45478cf79c7dc3b",
+      "lines": 73
+    },
+    "sequence-wrap": {
+      "sha256": "f460b5c1177f901d29cfe1e6419088f8ca9af913122bcd1640ca8657845ada57",
+      "lines": 87
+    },
+    "setup-lifecycle": {
+      "sha256": "d66a873b8abb2eb2cc48dac89fd421fc3257eeca273c83a3ddf7898a8af950e9",
+      "lines": 82
+    }
+  },
+  "before_source_sha256": "dbb9d5770bb343139064b807882b0a361e2e84ec3ab0711d084a3e772c2fdc3b",
+  "before_helpers_sha256": "19a67c5d931d8d3fa8f438408811821c273573c3deeab14557205f46852c4a89"
+}

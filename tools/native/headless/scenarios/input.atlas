@@ -1,0 +1,74 @@
+# Keyboard diagnostic down/up; touch moves coalesce; expired held events resync.
+boot unavailable
+tap 20 170
+press UP
+press ENTER
+tap 20 120
+expect page Keyboard test
+key 20 a 1
+drain
+expect key.down 1
+expect key.value 97
+key 20 a 0
+drain
+expect key.down 0
+key 21 b 1
+drain
+expect key.down 1
+key 21 b 0
+advance 2001
+drain
+expect queue.expired 1
+expect resync 1
+expect key.down 0
+press BACK
+tap 20 80
+expect page Touch test
+touch 40 100 1
+touch 45 105 1
+expect queue.coalesced 0
+touch 50 110 1
+expect queue.coalesced 1
+drain
+expect touch.down 1
+expect touch.x 50
+expect touch.y 110
+touch 50 110 0
+advance 2001
+drain
+expect resync 2
+expect touch.down 0
+press BACK
+press BACK
+press BACK
+expect page Home
+# Explicitly queued key release must not navigate.
+key 5 s 0
+drain
+expect selection 2
+key 5 s 1
+key 5 s 1
+key 5 s 1
+key 5 s 1
+key 5 s 1
+key 5 s 1
+key 5 s 1
+key 5 s 1
+key 5 s 1
+key 5 s 1
+key 5 s 1
+key 5 s 1
+key 5 s 1
+key 5 s 1
+key 5 s 1
+key 5 s 1
+key 5 s 1
+expect queue.size 16
+expect queue.dropped 1
+expect queue.push 2
+drain
+expect queue.size 8
+expect resync 1
+drain
+expect queue.size 0
+expect queue.resyncs 3

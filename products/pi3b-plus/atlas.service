@@ -1,0 +1,39 @@
+[Unit]
+Description=Atlas OS on HDMI
+After=systemd-sysusers.service systemd-user-sessions.service dev-tty1.device
+Conflicts=getty@tty1.service
+StartLimitIntervalSec=90
+StartLimitBurst=5
+
+[Service]
+Type=exec
+User=atlas
+SupplementaryGroups=video render input tty
+StateDirectory=atlas/blobs atlas/records
+StateDirectoryMode=0700
+UMask=0077
+StandardInput=tty-force
+TTYPath=/dev/tty1
+TTYReset=yes
+TTYVHangup=yes
+TTYVTDisallocate=yes
+StandardOutput=journal
+StandardError=journal
+Environment=SDL_VIDEODRIVER=KMSDRM
+Environment=SDL_KMSDRM_REQUIRE_DRM_MASTER=1
+Environment=LD_LIBRARY_PATH=/opt/atlas/lib
+Environment=LIBGL_DRIVERS_PATH=/opt/atlas/lib/dri
+Environment=__EGL_VENDOR_LIBRARY_FILENAMES=/opt/atlas/50_mesa.json
+Environment=SDL_AUDIODRIVER=dummy
+Environment=MESA_SHADER_CACHE_DISABLE=true
+ExecStart=/opt/atlas/atlas_desktop /var/lib/atlas/blobs /var/lib/atlas/records
+Restart=always
+RestartSec=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX AF_NETLINK
+
+[Install]
+WantedBy=multi-user.target

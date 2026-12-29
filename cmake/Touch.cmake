@@ -1,0 +1,25 @@
+if(BUILD_TESTING)
+  add_executable(atlas_touch_adapter_check
+    "${PROJECT_SOURCE_DIR}/tools/native/touch_adapter_test.cpp"
+    "${PROJECT_SOURCE_DIR}/firmware/src/platform/touch.cpp")
+  target_link_libraries(atlas_touch_adapter_check PRIVATE atlas_cst66xx)
+  target_include_directories(atlas_touch_adapter_check PRIVATE "${PROJECT_SOURCE_DIR}/tools/native/touch_fakes")
+  target_compile_options(atlas_touch_adapter_check PRIVATE -Wall -Wextra -Werror -UNDEBUG)
+  if(ATLAS_ENABLE_SANITIZERS)
+    target_compile_options(atlas_touch_adapter_check PRIVATE -fsanitize=address,undefined,bounds -fno-sanitize-recover=all)
+    target_link_options(atlas_touch_adapter_check PRIVATE -fsanitize=address,undefined,bounds -fno-sanitize-recover=all)
+  endif()
+  add_executable(atlas_touch_protocol_check "${PROJECT_SOURCE_DIR}/tools/native/touch_protocol_test.cpp")
+  target_link_libraries(atlas_touch_protocol_check PRIVATE atlas_cst66xx)
+  target_compile_options(atlas_touch_protocol_check PRIVATE -Wall -Wextra -Werror -UNDEBUG)
+  if(ATLAS_ENABLE_SANITIZERS)
+    target_compile_options(atlas_touch_protocol_check PRIVATE -fsanitize=address,undefined,bounds -fno-sanitize-recover=all)
+    target_link_options(atlas_touch_protocol_check PRIVATE -fsanitize=address,undefined,bounds -fno-sanitize-recover=all)
+  endif()
+  add_test(NAME touch_protocol COMMAND atlas_touch_protocol_check)
+  add_test(NAME touch_adapter COMMAND "${Python3_EXECUTABLE}" -B
+    "${PROJECT_SOURCE_DIR}/tools/native/verify_touch.py"
+    "$<TARGET_FILE:atlas_touch_adapter_check>" "${PROJECT_SOURCE_DIR}/tools/native/fixtures/touch.json")
+  set_tests_properties(touch_adapter touch_protocol PROPERTIES LABELS "native;touch;fixture" ENVIRONMENT "UBSAN_OPTIONS=halt_on_error=1;ASAN_OPTIONS=halt_on_error=1")
+  add_dependencies(atlas_native_tests atlas_touch_adapter_check atlas_touch_protocol_check)
+endif()

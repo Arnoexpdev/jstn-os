@@ -1,0 +1,123 @@
+# Seven Home routes, nested Settings and Extras destinations, and inert gaps.
+boot unavailable
+expect page Home
+expect modem unavailable
+expect status.first --:--  Cell --
+expect status.second WiFi --  BT --  Bat -- --
+expect selection 0
+press ENTER
+expect page Messages
+press BACK
+expect page Home
+press DOWN
+expect selection 1
+press ENTER
+expect page Contacts
+press BACK
+expect page Home
+press DOWN
+expect selection 2
+press ENTER
+expect page Settings
+expect generation 5
+press ENTER
+expect page Cellular
+press BACK
+press DOWN
+press ENTER
+expect page Wi-Fi & Bluetooth
+press BACK
+press DOWN
+press ENTER
+expect page Battery
+press BACK
+press DOWN
+press ENTER
+expect page Date & Time
+press BACK
+press DOWN
+press ENTER
+expect page System Statistics
+press BACK
+press DOWN
+press ENTER
+expect page Hardware Diagnostics
+press DOWN
+press ENTER
+expect page Cellular test
+press BACK
+expect page Hardware Diagnostics
+press BACK
+expect page Settings
+expect generation 5
+press BACK
+expect page Home
+press DOWN
+expect selection 3
+press ENTER
+expect page Phone
+press BACK
+press DOWN
+expect selection 4
+press ENTER
+expect page Notes
+press BACK
+expect page Home
+tap 20 109
+expect page Home
+tap -1 -1
+expect page Home
+tap 20 77
+expect page Messages
+tap 20 40
+expect page Home
+tap 20 119
+expect page Contacts
+tap 20 40
+expect page Home
+tap 20 161
+expect page Settings
+tap 20 109
+expect page Settings
+tap 20 225
+expect page System Statistics
+tap 20 40
+expect page Settings
+tap 20 262
+expect page Hardware Diagnostics
+tap 20 40
+expect page Settings
+tap 20 40
+expect page Home
+tap 20 203
+expect page Phone
+tap 20 40
+expect page Home
+tap 20 245
+expect page Notes
+tap 20 40
+expect page Home
+tap 20 281
+expect page Home
+tap 20 290
+expect page Maps
+press BACK
+expect page Home
+press DOWN
+expect selection 6
+press ENTER
+expect page Extras
+press ENTER
+expect page Dice
+press BACK
+expect page Extras
+press BACK
+expect page Home
+expect selection 6
+boot error
+expect modem error
+press ENTER
+expect page Messages
+press BACK
+expect page Home
+expect modem error

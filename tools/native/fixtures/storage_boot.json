@@ -1,0 +1,226 @@
+{
+  "reference": "Actual accepted 003-07 initializeSmsStorage with fake SDK and private synthetic provider",
+  "cases": [
+    {
+      "case": "missing_partition",
+      "ready": false,
+      "reads": 0,
+      "formats": 0,
+      "mounts": 0,
+      "marker": "",
+      "events": [
+        "find:atlasdata:data:any",
+        "serial:sms storage unavailable: atlasdata partition layout mismatch\n"
+      ]
+    },
+    {
+      "case": "wrong_address",
+      "ready": false,
+      "reads": 0,
+      "formats": 0,
+      "mounts": 0,
+      "marker": "",
+      "events": [
+        "find:atlasdata:data:any",
+        "serial:sms storage unavailable: atlasdata layout address=12582912 size=524288\n"
+      ]
+    },
+    {
+      "case": "wrong_size",
+      "ready": false,
+      "reads": 0,
+      "formats": 0,
+      "mounts": 0,
+      "marker": "",
+      "events": [
+        "find:atlasdata:data:any",
+        "serial:sms storage unavailable: atlasdata layout address=12648448 size=262144\n"
+      ]
+    },
+    {
+      "case": "first_read_error",
+      "ready": false,
+      "reads": 1,
+      "formats": 0,
+      "mounts": 0,
+      "marker": "",
+      "events": [
+        "find:atlasdata:data:any",
+        "read:1024",
+        "serial:sms storage unavailable: atlasdata blank check failed (-1)\n"
+      ]
+    },
+    {
+      "case": "later_read_error",
+      "ready": false,
+      "reads": 2,
+      "formats": 0,
+      "mounts": 0,
+      "marker": "",
+      "events": [
+        "find:atlasdata:data:any",
+        "read:1024*2",
+        "serial:sms storage unavailable: atlasdata blank check failed (-1)\n"
+      ]
+    },
+    {
+      "case": "erased_ready",
+      "ready": true,
+      "reads": 512,
+      "formats": 1,
+      "mounts": 1,
+      "marker": "41544d0101000000010000000f000000e7aff14c",
+      "events": [
+        "find:atlasdata:data:any",
+        "read:1024*512",
+        "serial:atlasdata is erased; formatting first-use LittleFS\n",
+        "format:atlasdata",
+        "register:/atlasdata:atlasdata:flags=0",
+        "serial:sms storage ready contacts=1 messages=1 migrated=1\n"
+      ]
+    },
+    {
+      "case": "format_error",
+      "ready": false,
+      "reads": 512,
+      "formats": 1,
+      "mounts": 0,
+      "marker": "",
+      "events": [
+        "find:atlasdata:data:any",
+        "read:1024*512",
+        "serial:atlasdata is erased; formatting first-use LittleFS\n",
+        "format:atlasdata",
+        "serial:sms storage unavailable: first-use format failed (-1)\n"
+      ]
+    },
+    {
+      "case": "used_ready",
+      "ready": true,
+      "reads": 1,
+      "formats": 0,
+      "mounts": 1,
+      "marker": "41544d0101000000010000000f000000e7aff14c",
+      "events": [
+        "find:atlasdata:data:any",
+        "read:1024",
+        "register:/atlasdata:atlasdata:flags=0",
+        "serial:sms storage ready contacts=1 messages=1 migrated=1\n"
+      ]
+    },
+    {
+      "case": "committed_restart",
+      "ready": true,
+      "reads": 1,
+      "formats": 0,
+      "mounts": 1,
+      "marker": "41544d0101000000010000000f000000e7aff14c",
+      "events": [
+        "find:atlasdata:data:any",
+        "read:1024",
+        "register:/atlasdata:atlasdata:flags=0",
+        "serial:sms storage ready contacts=1 messages=1 migrated=0\n"
+      ]
+    },
+    {
+      "case": "committed_missing_store",
+      "ready": false,
+      "reads": 1,
+      "formats": 0,
+      "mounts": 1,
+      "marker": "41544d0101000000010000000f000000e7aff14c",
+      "events": [
+        "find:atlasdata:data:any",
+        "read:1024",
+        "register:/atlasdata:atlasdata:flags=0",
+        "serial:sms storage unavailable: migration failed stage=0 status=4\n"
+      ]
+    },
+    {
+      "case": "partly_erased",
+      "ready": true,
+      "reads": 2,
+      "formats": 0,
+      "mounts": 1,
+      "marker": "41544d0101000000010000000f000000e7aff14c",
+      "events": [
+        "find:atlasdata:data:any",
+        "read:1024*2",
+        "register:/atlasdata:atlasdata:flags=0",
+        "serial:sms storage ready contacts=1 messages=1 migrated=1\n"
+      ]
+    },
+    {
+      "case": "last_byte_used",
+      "ready": true,
+      "reads": 512,
+      "formats": 0,
+      "mounts": 1,
+      "marker": "41544d0101000000010000000f000000e7aff14c",
+      "events": [
+        "find:atlasdata:data:any",
+        "read:1024*512",
+        "register:/atlasdata:atlasdata:flags=0",
+        "serial:sms storage ready contacts=1 messages=1 migrated=1\n"
+      ]
+    },
+    {
+      "case": "used_mount_error",
+      "ready": false,
+      "reads": 1,
+      "formats": 0,
+      "mounts": 1,
+      "marker": "",
+      "events": [
+        "find:atlasdata:data:any",
+        "read:1024",
+        "register:/atlasdata:atlasdata:flags=0",
+        "serial:sms storage unavailable: LittleFS mount failed (-1); media left unchanged\n"
+      ]
+    },
+    {
+      "case": "erased_mount_error",
+      "ready": false,
+      "reads": 512,
+      "formats": 1,
+      "mounts": 1,
+      "marker": "",
+      "events": [
+        "find:atlasdata:data:any",
+        "read:1024*512",
+        "serial:atlasdata is erased; formatting first-use LittleFS\n",
+        "format:atlasdata",
+        "register:/atlasdata:atlasdata:flags=0",
+        "serial:sms storage unavailable: LittleFS mount failed (-1); media left unchanged\n"
+      ]
+    },
+    {
+      "case": "stop_after_nonblank",
+      "ready": true,
+      "reads": 1,
+      "formats": 0,
+      "mounts": 1,
+      "marker": "41544d0101000000010000000f000000e7aff14c",
+      "events": [
+        "find:atlasdata:data:any",
+        "read:1024",
+        "register:/atlasdata:atlasdata:flags=0",
+        "serial:sms storage ready contacts=1 messages=1 migrated=1\n"
+      ]
+    },
+    {
+      "case": "migration_read_error",
+      "ready": false,
+      "reads": 1,
+      "formats": 0,
+      "mounts": 1,
+      "marker": "",
+      "events": [
+        "find:atlasdata:data:any",
+        "read:1024",
+        "register:/atlasdata:atlasdata:flags=0",
+        "serial:sms storage unavailable: migration failed stage=1 status=4\n"
+      ]
+    }
+  ]
+}

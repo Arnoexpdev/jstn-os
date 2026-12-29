@@ -1,0 +1,52 @@
+# Real contact form and codec, executable-private synthetic blob provider.
+boot unavailable
+press DOWN
+press ENTER
+expect page Contacts
+press n
+expect page New contact
+tap 20 210
+service contacts
+expect contact.feedback Check name and number
+expect contacts.count 0
+press ENTER
+text Ada Example
+press ENTER
+press ENTER
+text +12025550101
+press ENTER
+press ENTER
+expect contact.pending 1
+expect contacts.count 0
+storage write-error
+service contacts
+expect page New contact
+expect contact.feedback Save failed. Draft kept.
+expect contact.name Ada Example
+expect contact.number +12025550101
+expect contacts.count 0
+expect blobs 0
+frame submit full
+frame take
+expect frame.contact_feedback Save failed. Draft kept.
+storage ok
+press ENTER
+service contacts
+expect page Contact
+expect contacts.count 1
+expect contact.feedback
+expect blobs 1
+expect frame.contact_feedback Save failed. Draft kept.
+boot unavailable
+expect page Home
+expect contacts.count 1
+expect contacts.result ready
+storage read-error
+service reload
+expect contacts.result error
+storage ok
+service reload
+expect contacts.result ready
+storage corrupt
+service reload
+expect contacts.result error
