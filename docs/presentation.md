@@ -177,6 +177,9 @@ with both inputs false, and a host Print shim for decimal and byte output.
 Invert each canvas buffer byte for PBM polarity. The classic font table
 comes from that version's glcdfont.c under the
 [Adafruit license](../tools/native/raster/Adafruit-LICENSE.txt).
+The OpenStreetMap attribution update changes only the text at (12, 266)
+in zero-based menu frames 11 and 34. The [Maps test](../tools/native/maps_test.cpp)
+also covers credits during browsing and navigation.
 Both [scrolling views](version-4-ad-hoc-mobile-improvements/home.md)
 share the **Home** heading from `shell::pageName`. The seventh entry
 opens Extras. Frames 85–95 cover the Dice-only menu, both USB menu

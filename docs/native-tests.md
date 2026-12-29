@@ -8,7 +8,8 @@ bindings for 16 main profiles including the experimental [Maps build](offline-ma
 `gadget_runtime` and `maps_gadget_runtime` exercise [Home scrolling,
 Extras, Dice and Gadget](version-4-ad-hoc-mobile-improvements/home.md) on both USB profiles.
 The `offline_maps` test builds a synthetic package without downloading OSM
-data or installing pyosmium. The existing shell harness remains a separate
+data or installing pyosmium. It checks the visible OpenStreetMap credit and
+ODbL label on the menu, browse and navigation screens. The shell harness remains a separate
 fixture; the headless executable runs the same runtime. PlatformIO remains
 the embedded build entry point.
 

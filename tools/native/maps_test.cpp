@@ -1,5 +1,6 @@
 #include "maps/service.h"
 #include "maps/nmea.h"
+#include "maps/view.h"
 #include "shell/shell.h"
 #include "headless/fixture_storage.h"
 #include <cassert>
@@ -7,6 +8,38 @@
 #include <cstring>
 
 using namespace maps;
+namespace {
+// Exercise the same text placement as the 240 x 320 display, with a 6 x 8 font.
+struct CreditCanvas {
+  int x = 0, y = 0;
+  bool credit = false, license = false;
+  void setCursor(int a, int b) { x = a; y = b; }
+  void setTextColor(int) {}
+  void fillRect(int, int, int, int, int) {}
+  void drawRect(int, int, int, int, int) {}
+  void drawFastHLine(int, int, int, int) {}
+  void fillCircle(int, int, int, int) {}
+  void print(const char* line) {
+    if (x < 0 || x + 6 * std::strlen(line) > 240 || y < 0 || y + 8 > 320) return;
+    if (std::strstr(line, "OpenStreetMap")) credit = true;
+    if (std::strstr(line, "ODbL")) license = true;
+  }
+};
+
+void attributionChecks() {
+  State s{};
+  s.connected = true;
+  s.result.status = Status::ready;
+  const Screen screens[] = {Screen::menu, Screen::map, Screen::navigation};
+  for (auto screen : screens) {
+    s.screen = screen;
+    CreditCanvas canvas;
+    view::draw(canvas, s);
+    assert(canvas.credit && canvas.license);
+  }
+}
+}  // namespace
+
 struct File : Source {
   FILE* f;
   bool read(uint32_t page, uint8_t* data) override {
@@ -160,6 +193,7 @@ void controllerChecks() {
 }
 int main(int argc, char** argv) {
   assert(argc == 2);
+  attributionChecks();
   File source;
   source.f = std::fopen(argv[1], "rb");
   assert(source.f);

@@ -92,7 +92,7 @@ void draw(C& p, const State& s) {
         text(p, 12, 237, buf);
       } else
         text(p, 12, 224, s.connected ? "Waiting for satellite fix" : "GPS / SD need Maps firmware");
-      text(p, 12, 266, "Bengaluru   /   OSM contributors");
+      text(p, 12, 266, "Bengaluru  /  (c) OpenStreetMap");
       text(p, 12, 279, "ODbL  openstreetmap.org/copyright");
     } else {
       text(p, 12, 198, "Saved pins work without the SD.");
@@ -185,6 +185,8 @@ void draw(C& p, const State& s) {
       } else
         coords(buf, sizeof(buf), s.cursor);
       text(p, 8, 246, buf);
+      // Keep credit on the map, above both the controls and transient messages.
+      text(p, 8, 256, "(c) OpenStreetMap contributors  ODbL");
     } else {
       text(p, 18, 150, notice(r.status));
       if (!nav && r.status == Status::outside) text(p, 18, 174, "Tap or B: centre Bengaluru");
@@ -210,7 +212,7 @@ void draw(C& p, const State& s) {
       button(p, 3 * w + 2, 266, w - 4, 34, "Pin", false, true);
       button(p, 4 * w + 2, 266, 2 * w - 4, 34, "Navigate (N)", r.status == Status::ready, true);
       if (r.status == Status::ready) {
-        std::snprintf(buf, sizeof(buf), "BLR %lu  %d m/px  (c) OSM", (unsigned long)r.date,
+        std::snprintf(buf, sizeof(buf), "BLR %lu  %d m/px", (unsigned long)r.date,
                       s.scale);
         text(p, 8, 307, buf);
       }

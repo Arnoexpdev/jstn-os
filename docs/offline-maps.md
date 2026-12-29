@@ -146,5 +146,9 @@ require restoring the backup. The app opens the file for reading only.
 
 Data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright),
 available under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
-Keep source and attribution with distributed packages. No map data, personal
-pins or firmware images belong in Git.
+The Maps menu names OpenStreetMap and shows the license URL. Browse and
+navigation keep the credit and ODbL label visible above the controls.
+When sharing an area package, include its data source, date, attribution
+and license. Review the [database obligations](../THIRD_PARTY_NOTICES.md#openstreetmap-data)
+for filtered or transformed data. Keep map data, personal pins and
+firmware images out of Git.

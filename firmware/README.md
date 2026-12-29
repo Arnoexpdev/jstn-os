@@ -1,5 +1,8 @@
 # Atlas OS firmware for the T-Deck Pro
 
+See the [project license](../LICENSE) and [firmware distribution review](../THIRD_PARTY_NOTICES.md#t-deck-pro-firmware).
+Keep locally built firmware private while the SDK source requirements remain unresolved.
+
 The [product/board guide](../docs/product-bindings.md) documents the T-Deck Pro
 profile include and canonical pin header. The experimental `t-deck-pro-maps`
 profile inherits keyboard wake and Gadget, adding GPS, QSPI PSRAM and

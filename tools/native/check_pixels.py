@@ -7,7 +7,7 @@ import sys
 
 reference = Path(__file__).parent / "raster" / "reference.raw.gz"
 expected = gzip.decompress(reference.read_bytes())
-if hashlib.sha256(expected).hexdigest() != "8fddff6bcb6d98657c28c440a498cebb2d2bc5afe756a4e35b2f2e4d6019fd1c":
+if hashlib.sha256(expected).hexdigest() != "4e8e53525f783ad723d827819b58c02aecf053c5deb7333f2a7faaf114c61ee8":
     raise SystemExit("Unexpected reference bitmap corpus")
 actual = subprocess.check_output([sys.argv[1]], timeout=60)
 if len(actual) != len(expected):

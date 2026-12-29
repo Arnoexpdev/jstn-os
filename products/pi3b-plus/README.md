@@ -1,5 +1,9 @@
 # Atlas OS for Raspberry Pi 3 Model B+
 
+The [distribution review](../../THIRD_PARTY_NOTICES.md#raspberry-pi-images)
+describes the notices and source required for an image. The build scripts
+do not prepare a complete redistributable license and source bundle.
+
 This 003-32/33 development image uses Raspberry Pi OS Lite Bookworm ARM64
 and the unchanged [common Linux executable](../../docs/desktop-preview.md)
 from M8. Direct SDL KMSDRM requires an HDMI display, the DRM master seat,

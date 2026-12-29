@@ -3,7 +3,7 @@ import subprocess
 import sys
 
 actual = subprocess.check_output([sys.argv[1]], timeout=10)
-if hashlib.sha256(actual).hexdigest() != "5a68d918521a1d50b002b70bf30231eb652b68ba4e9e73e6e07a7f23e1af68ae":
+if hashlib.sha256(actual).hexdigest() != "6953073b3647312fd0c01a0a31d48daffb679a04893306ed3533bee25871295a":
     raise SystemExit("Drawing operations differ from the reviewed 240x320 reference")
 
 alternate = subprocess.check_output([sys.argv[1], "alternate"], timeout=10)

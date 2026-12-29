@@ -76,6 +76,23 @@ configuration. Check the [profile list](docs/product-bindings.md) and
 - [Record services](docs/record-services.md), [file transactions](docs/transactional-files.md) and [host storage](docs/private-storage.md)
 - [ARM64 toolchain](docs/arm64-build.md) and [experimental Raspberry Pi image tooling](products/pi3b-plus/README.md)
 
+## License
+
+Atlas OS is free software under the [GNU General Public License, version 3 only](LICENSE)
+(`GPL-3.0-only`). This covers original project code, documentation and artwork
+unless a file or the [third-party notices](THIRD_PARTY_NOTICES.md) specifies
+other terms. The software comes without warranty to the extent permitted by law.
+
+You may use, modify and sell copies. When distributing covered changes, keep
+the license and notices, identify your changes and their dates, and provide
+corresponding source for binaries as required by GPLv3. Private modifications
+do not need to be published.
+
+**Distribution status** — This repository ships source. Review the
+[firmware and device image requirements](THIRD_PARTY_NOTICES.md#distributing-builds)
+before shipping binaries or preloaded hardware. The precompiled ESP32 radio
+libraries still need a source availability review.
+
 ## Credits
 
 The host renderer includes a font from Adafruit GFX. See the
