@@ -34,7 +34,7 @@ runs it synchronously. No early main-thread SPI initialization or cross-thread
 startup relocation is introduced. [render_worker.cpp](../firmware/src/platform/panel_worker.cpp)
 and display BUSY/frame/recovery bodies are unchanged.
 
-There is one Atlas-owned configured SPI begin site. Pinned GxEPD2 init/recovery
+There is one project-owned configured SPI begin site. Pinned GxEPD2 init/recovery
 also invokes SPI.begin() internally; pinned SPIClass returns when already started.
 Those vendor calls are retained. A literal single SDK begin invocation is not
 claimed. Further panel startup relocation remains 003-19, as permitted by this
@@ -67,7 +67,7 @@ includes simultaneous panel refresh and card access on the physical board.
 [Buses.cmake](../cmake/Buses.cmake) adds five ASan/UBSan/bounds entries. Four exact
 old-source traces cover actual entrypoint bus fragments/display, actual power
 register calls, and actual source-extracted raw/FAT SD functions combined with
-panel startup. Fakes assert no nested transaction and no overlapping Atlas CS-low
+panel startup. Fakes assert no nested transaction and no overlapping application CS-low
 states; display operations/BUSY callback boundary stay outside an enclosing lease.
 The fifth tests scope exit, early return, exception unwind and noncopyability.
 [Trace references](../tools/native/fixtures/buses.json) were captured before edits.

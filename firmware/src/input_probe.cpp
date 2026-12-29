@@ -7,7 +7,7 @@
 #include "platform/touch.h"
 
 namespace {
-constexpr char kBuildId[] = "Atlas OS 001 display-input 0.4";
+constexpr char kBuildId[] = "Jstn OS 001 display-input 0.4";
 unsigned framesDrawn = 0;
 unsigned long firstFrameAt = 0;
 char inputFeedback[36] = "";

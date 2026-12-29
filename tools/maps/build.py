@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a read-only AtlasOS area from a local OSM extract. No network access."""
+"""Build a read-only Jstn OS area from a local OSM extract. No network access."""
 
 import argparse
 from collections import Counter, defaultdict

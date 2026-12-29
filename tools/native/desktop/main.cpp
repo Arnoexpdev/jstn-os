@@ -139,7 +139,7 @@ int run(char** paths, int lw, int lh) {
     return 1;
   }
   display = &window;
-  std::cerr << "Atlas desktop preview. Modem, voice, Wi-Fi, Bluetooth, battery and system power unavailable. F12 exits.\n";
+  std::cerr << "Jstn OS desktop preview. Modem, voice, Wi-Fi, Bluetooth, battery and system power unavailable. F12 exits.\n";
   preview::MapPort mapPreview;
   maps::port() = &mapPreview;
   runtime::start<Desktop>();

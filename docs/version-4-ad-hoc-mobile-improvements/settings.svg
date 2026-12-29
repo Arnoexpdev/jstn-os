@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
      width="1600" height="2176" viewBox="0 0 800 1088" role="img" aria-labelledby="title desc">
-  <title id="title">AtlasOS mobile Settings proposal</title>
+  <title id="title">Jstn OS mobile Settings proposal</title>
   <desc id="desc">Nine 240 by 320 sketches showing Home, Settings, Cellular, Date and Time,
   manual editing, Hardware Diagnostics, radio controls, Battery and System Statistics. All readings are examples.</desc>
   <style>
@@ -51,7 +51,7 @@
     <text y="-9" class="caption">01   HOME</text>
     <use xlink:href="#screen"/>
 
-    <text x="12" y="54" class="big">Atlas OS 001</text>
+    <text x="12" y="54" class="big">Jstn OS 001</text>
     <text x="12" y="68">Touch or W/S + Enter</text>
     <rect x="166.5" y="37.5" width="61" height="33" class="edge"/>
     <text x="182" y="58">Power</text>

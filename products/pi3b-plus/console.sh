@@ -1,7 +1,7 @@
 #!/bin/sh
 # Only show the unit and machine statistics. No command prompt or user records.
 while :; do
-    printf '\033[2J\033[HAtlas OS   Ctrl+Alt+F1 returns to Home\n'
+    printf '\033[2J\033[HJstn OS   Ctrl+Alt+F1 returns to Home\n'
     tr -d '\000' </proc/device-tree/model
     printf '   '
     uname -m

@@ -15,7 +15,7 @@
 #define TCA8418_REG_GPI_EM_3 0x22
 #define TCA8418_REG_CFG_KE_IEN 0x01
 #define TCA8418_REG_STAT_K_INT 0x01
-// This fake records Atlas's calls at the pinned library API boundary, not I2C.
+// This fake records the driver's calls at the pinned library API boundary, not I2C.
 class Adafruit_TCA8418 {
  public:
   bool begin(uint8_t address, TwoWire* wire) {

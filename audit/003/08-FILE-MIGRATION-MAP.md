@@ -117,7 +117,7 @@ The [current map](../../versions/003/FILE-MAP.md) tracks the destination of each
 | [firmware/tests/sms_test.cpp](../../firmware/tests/sms_test.cpp) | `tests/host/sms_test.cpp` |
 | [firmware/tests/storage_probe_test.cpp](../../firmware/tests/storage_probe_test.cpp) | `tests/host/storage_probe_test.cpp` |
 | [firmware/tests/storage_test.cpp](../../firmware/tests/storage_test.cpp) | `tests/host/storage_test.cpp` |
-| [firmware/boards/atlasos-t-deck-pro.json](../../firmware/boards/atlasos-t-deck-pro.json) | `boards/t-deck-pro/platformio/atlasos-t-deck-pro.json` |
+| [firmware/boards/jstn-os-t-deck-pro.json](../../firmware/boards/jstn-os-t-deck-pro.json) | `boards/t-deck-pro/platformio/jstn-os-t-deck-pro.json` |
 | [firmware/partitions/records.csv](../../firmware/partitions/records.csv) | `boards/t-deck-pro/partitions/records.csv` |
 | [firmware/scripts/storage_probe_sd.py](../../firmware/scripts/storage_probe_sd.py) | `tools/firmware/storage/storage_probe_sd.py` |
 | [firmware/platformio.ini](../../firmware/platformio.ini) | `platformio.ini` |

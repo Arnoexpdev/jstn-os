@@ -10,7 +10,7 @@ struct I2cConfig {
 struct SpiConfig {
   static constexpr uint32_t panelClockHz = 2000000, cardClockHz = 2000000;
 };
-// Called once by each selected Atlas entrypoint, at its original location.
+// Called once by each selected firmware entrypoint, at its original location.
 // Keep the SDK's default clock and original ignored begin result.
 template<class WireBus>
 inline void initializeI2c(WireBus& bus) {

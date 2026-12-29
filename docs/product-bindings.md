@@ -4,6 +4,21 @@
 The [PlatformIO profiles](../firmware/products/t-deck-pro/profiles.ini) select
 the firmware features, build flags and partition layout.
 
+## Compatibility with existing devices
+
+The Jstn OS rename keeps the PlatformIO environment names, `ATLAS_*`
+build flags and native `atlas_*` targets stable. Leave the `atlas001` NVS
+namespace and `atlasdata` partition label unchanged so existing firmware
+and new builds can find the same data. The rename requires no storage
+migration. Always match the [profile layout](../firmware/README.md#build-profiles)
+to the board before installation.
+
+USB-enabled builds identify as `Jstn OS Gadget`. The [USB helper](../tools/import_chat_key.py)
+also recognizes the previous product name. The USB vendor and product IDs,
+key import protocol and diagnostic formats are unchanged.
+
+## Maps profile
+
 The separate [offline Maps feature](offline-maps-design.md) adds a twentieth
 profile. It inherits keyboard wake, USB Gadget and the records partition, selects QSPI
 PSRAM, enables `ATLAS_MAPS_DEVICE` and uses the existing SD build adjustment.
@@ -16,7 +31,7 @@ GPS enable 39, RX 44 and TX 43 alongside the 23 original constants.
 | --- | --- | --- |
 | [boards/t-deck-pro/board.h](../firmware/src/boards/t-deck-pro/board.h) | Pin and dimension constants in namespace `board`. | Existing values preserved. No feature macros, policy or SDK includes. |
 | [platform/board.h](../firmware/src/platform/board.h) | Forwarding include for existing adapters/probes. | Existing includes and `board::` names remain valid. No consumer move required. |
-| [board JSON](../firmware/boards/atlasos-t-deck-pro.json) | ESP32-S3 build/upload facts: 240 MHz CPU, 80 MHz QIO flash, 16 MB flash, SDK variant/default partition selection. | Same path and exact bytes; `board = atlasos-t-deck-pro` unchanged. |
+| [board JSON](../firmware/boards/jstn-os-t-deck-pro.json) | ESP32-S3 build/upload facts: 240 MHz CPU, 80 MHz QIO flash, 16 MB flash, SDK variant/default partition selection. | Use `board = jstn-os-t-deck-pro`. Only the manifest name and board ID changed. Flash settings and USB IDs stay the same. |
 | [record partition CSV](../firmware/partitions/records.csv) | Existing record-capable partition layout. | Same path and exact bytes. Other profiles retain the SDK default 16 MB table. |
 | [product profiles](../firmware/products/t-deck-pro/profiles.ini) | All 20 named environments, feature flags, SDK/library pins, filters, scripts and partition overrides. | Original 19 environment sections preserved. |
 | [firmware/platformio.ini](../firmware/platformio.ini) | Stable project entry point, default environment and explicit product config include. | `default_envs = t-deck-pro`; `extra_configs` loads the single T-Deck Pro profile file. |

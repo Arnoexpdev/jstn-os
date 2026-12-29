@@ -75,7 +75,7 @@ class Device final : public maps::Port, public maps::Source {
     if (!jobs) return false;
     lock = xSemaphoreCreateMutex();
     return lock && xTaskCreatePinnedToCore([](void* p) { static_cast<Device*>(p)->run(); },
-                                           "atlas-map", 8192, this, 1, nullptr, 0) == pdPASS;
+                                           "jstn-map", 8192, this, 1, nullptr, 0) == pdPASS;
   }
 
  public:

@@ -36,7 +36,7 @@ The screenshots use the shared 240 × 320 painter and fictional networks.
   newly typed entry masked for correction while you stay on this page.
   A failed attempt using a stored password never fills the editor.
 - Open networks show an unencrypted-network warning before **Connect**.
-  AtlasOS has no enterprise login or captive portal browser. A connection
+  Jstn OS has no enterprise login or captive portal browser. A connection
   does not guarantee internet access. See [Chat and SIM data](chat.md#connect-the-phone).
 
 | More characters | Retry | Confirm removal |

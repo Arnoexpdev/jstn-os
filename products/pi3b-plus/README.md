@@ -1,12 +1,12 @@
-# Atlas OS for Raspberry Pi 3 Model B+
+# Jstn OS for Raspberry Pi 3 Model B+
 
 The [distribution review](../../THIRD_PARTY_NOTICES.md#raspberry-pi-images)
 describes the notices and source required for an image. The build scripts
 do not prepare a complete redistributable license and source bundle.
 
 This 003-32/33 development image uses Raspberry Pi OS Lite Bookworm ARM64
-and the unchanged [common Linux executable](../../docs/desktop-preview.md)
-from M8. Direct SDL KMSDRM requires an HDMI display, the DRM master seat,
+and the [common Linux executable](../../docs/desktop-preview.md).
+Direct SDL KMSDRM requires an HDMI display, the DRM master seat,
 the Pi VC4 driver and USB input. The sysroot enumerated KMSDRM. The ARM64
 container lacks physical devices. Test boot and input separately on the Pi.
 
@@ -20,9 +20,16 @@ are not distributed. The following commands require matching local inputs.
 Start with the [ARM64 cross build](../../docs/arm64-build.md), the
 [builder Dockerfile](Dockerfile), the [package list](builder-packages.lock)
 and the [input hashes](inputs.json). The [build script](build-pair.sh) checks
-the builder image and the [runtime lock](runtime.lock.json) pins the binary.
-If you rebuild dependencies, inspect new inputs and update the pins as a
-separate change before trying to produce images.
+the builder image and the [runtime lock](runtime.lock.json) pins the M8
+binary. The Jstn OS window title changes the executable. A fresh build
+requires a separate review of the new ARM64 executable and its hash
+before it can pass that lock. The service names, accounts and data paths
+remain stable across the rename.
+
+The expected local image tags are `jstn-os-sysroot:003-31` for the
+ARM64 base and `jstn-os-pi-tools:003-32` for the builder. Reuse matching
+local images by tagging them with these names. The build script still
+checks the builder's original image ID.
 
 The [official base directory](https://downloads.raspberrypi.com/raspios_oldstable_lite_arm64/images/raspios_oldstable_lite_arm64-2026-12-20/)
 provides the exact release and checksum. From the repository root, with
@@ -37,7 +44,7 @@ bash products/pi3b-plus/build-pair.sh "$WORK"
 ```
 
 Two clean, unprivileged, offline containers read the same immutable inputs
-and produce A/build/atlas.img and B/build/atlas.img under WORK. Each has a
+and produce A/build/jstn-os.img and B/build/jstn-os.img under WORK. Each has a
 manifest.json recording sizes, table, raw, partition, kernel, DTB, overlay
 and file hashes. The wrapper refuses existing output directories. Use a
 fresh directory after any failed run. Compare both full images and both
@@ -68,7 +75,7 @@ startup to five attempts per 90 seconds. Repeated failures require a
 restart after resolving the cause. Check that a synthetic contact survives a restart.
 
 The read-only [diagnostic console](console.sh) is configured on tty2.
-Ctrl+Alt+F2 may leave Atlas visible. Console switching needs hardware verification.
+Ctrl+Alt+F2 may leave Jstn OS visible. Console switching needs hardware verification.
 Ctrl+Alt+F1 is the intended return shortcut. Volatile journal
 storage is limited to 16 MiB. Ctrl+Alt+Delete **once** requests system poweroff
 through the systemd target when the console receives it. Confirm shutdown

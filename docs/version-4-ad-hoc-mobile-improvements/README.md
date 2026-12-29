@@ -6,7 +6,7 @@
 adds Chat next. Swipe up or tap the down arrow to reach
 [Extras](home.md#extras) at the end of Home. It contains **Dice** and,
 on USB-enabled profiles, [Gadget](gadget.md).
-The earlier captures below show the Settings and shade milestones.
+The screenshots below show Settings on a build without Chat.
 
 The Home screen and six common Settings pages share a single calendar
 clock. See the
@@ -70,7 +70,7 @@ reads the current state without starting the modem. **Hardware Diagnostics
 hardware. Wi-Fi and Bluetooth control radio power. The
 [Battery saver intervals](../../firmware/src/power/battery.cpp) are unchanged.
 
-## One clock across AtlasOS
+## One clock across Jstn OS
 
 Home and every running app display the same 240 × 32 status strip. The
 clock shows `HH:MM` or `--:--`. The shade shows the weekday and full date.

@@ -16,11 +16,12 @@ PROTOCOLS = {"openai": b"ATLAS-KEY1", "gemini": b"ATLAS-GEM1"}
 
 def detect_phone():
     phones = [p.device for p in list_ports.comports()
-              if (p.vid, p.pid, p.product) == (0x303A, 0x1001, "AtlasOS Gadget")]
+              if (p.vid, p.pid) == (0x303A, 0x1001)
+              and p.product in ("Jstn OS Gadget", "AtlasOS Gadget")]
     if not phones:
-        raise RuntimeError("No AtlasOS phone detected. Boot the phone and connect a USB data cable.")
+        raise RuntimeError("No Jstn OS phone detected. Boot the phone and connect a USB data cable.")
     if len(phones) > 1:
-        raise RuntimeError("Multiple AtlasOS phones detected. Connect only the intended phone or specify its port.")
+        raise RuntimeError("Multiple Jstn OS phones detected. Connect only the intended phone or specify its port.")
     return phones[0]
 
 
@@ -69,7 +70,7 @@ def provision(port, key, provider="openai"):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("port", nargs="?", help="USB serial port (default: detect one AtlasOS phone)")
+    parser.add_argument("port", nargs="?", help="USB serial port (default: detect one Jstn OS phone)")
     parser.add_argument("--provider", choices=PROTOCOLS, default="openai")
     args = parser.parse_args()
     if not sys.stdin.isatty():

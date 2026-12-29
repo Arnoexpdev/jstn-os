@@ -1,6 +1,6 @@
 # Third-party notices and distribution review
 
-The [root license](LICENSE) covers original Atlas OS work under GPLv3 only.
+The [root license](LICENSE) covers original Jstn OS work under GPLv3 only.
 Keep the following third-party notices with the material they cover.
 The repository includes source and test assets. Firmware, SDK archives,
 operating system images and map databases are separate distribution decisions.
@@ -10,7 +10,7 @@ operating system images and map databases are separate distribution decisions.
 | Material | Origin and terms |
 | --- | --- |
 | [Classic font](tools/native/raster/font.inc) | The 1,280 glyph bytes match [Adafruit GFX 1.11.10](https://github.com/adafruit/Adafruit-GFX-Library/blob/1.11.10/glcdfont.c). The array was reformatted for the native renderer. Keep the [BSD two-clause notice](tools/native/raster/Adafruit-LICENSE.txt) with the source and reproduce it in the materials for binaries using this font. |
-| [T-Deck Pro board definition](firmware/boards/atlasos-t-deck-pro.json) | Based on the [LilyGO reference manifest](https://github.com/Xinyuan-LilyGO/T-Deck-Pro/blob/02b3e82a64926a1d9f907f3b5538a40d1e48795c/boards/T-Deck-Pro.json). Atlas OS selects Arduino, adjusts the board identity and flags, and leaves memory selection to individual profiles. The [upstream MIT notice](firmware/boards/LICENSE.txt) retains the copyright line as published in [LICENSE.txt](https://github.com/Xinyuan-LilyGO/T-Deck-Pro/blob/02b3e82a64926a1d9f907f3b5538a40d1e48795c/LICENSE.txt). |
+| [T-Deck Pro board definition](firmware/boards/jstn-os-t-deck-pro.json) | Based on the [LilyGO reference manifest](https://github.com/Xinyuan-LilyGO/T-Deck-Pro/blob/02b3e82a64926a1d9f907f3b5538a40d1e48795c/boards/T-Deck-Pro.json). Jstn OS selects Arduino, adjusts the board identity and flags, and leaves memory selection to individual profiles. The [upstream MIT notice](firmware/boards/LICENSE.txt) retains the copyright line as published in [LICENSE.txt](https://github.com/Xinyuan-LilyGO/T-Deck-Pro/blob/02b3e82a64926a1d9f907f3b5538a40d1e48795c/LICENSE.txt). |
 
 The [reference frames](docs/presentation.md#logical-host-framebuffer) contain
 rendered test screens. The [power artwork](assets/power/) is the editable

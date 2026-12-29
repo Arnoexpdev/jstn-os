@@ -20,12 +20,12 @@ Docker build needs package network access and support for both platforms.
 The build below uses no network after image creation.
 
 ```sh
-docker build --platform linux/amd64 -t atlasos-cross:003-31 tools/native/arm64
+docker build --platform linux/amd64 -t jstn-os-cross:003-31 tools/native/arm64
 mkdir -p build/arm64-work
 cp "$AMD64_BUILD/compile_commands.json" build/arm64-work/amd64.json
 docker run --rm --platform linux/amd64 --network none --user "$(id -u):$(id -g)" \
   -v "$PWD:/src:ro" -v "$PWD/build/arm64-work:/work" -v "$LITTLEFS:/deps:ro" \
-  -w /work atlasos-cross:003-31 bash -ec '
+  -w /work jstn-os-cross:003-31 bash -ec '
     sha256sum -c /src/tools/native/arm64/checksums.txt
     (cd /opt/arm64 && sha256sum --quiet -c /opt/sysroot-files)
     cp /opt/build-packages /opt/target-packages /opt/sysroot-files .

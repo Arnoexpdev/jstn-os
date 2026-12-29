@@ -1,37 +1,42 @@
-# Atlas OS
+# Jstn OS
 
-Atlas OS is an experimental phone interface for the **LilyGO T-Deck Pro**.
+Jstn OS (*just an OS*) is an experimental phone interface for the **LilyGO T-Deck Pro**.
 It runs on the ESP32-S3 and uses the board’s physical keyboard, touchscreen
 and 240 × 320 e-paper display. The shell, storage logic and app controllers
 also run on a host computer for testing.
 
 | Home | Quick settings | Wi-Fi |
 | --- | --- | --- |
-| ![Home screen with six visible apps](docs/version-4-ad-hoc-mobile-improvements/home-first.png) | ![Notification shade with radio controls](docs/version-4-ad-hoc-mobile-improvements/notification-shade.png) | ![Wi-Fi networks and signal levels](docs/version-4-ad-hoc-mobile-improvements/wifi.png) |
+| ![Home screen with six visible apps](docs/version-4-ad-hoc-mobile-improvements/home-first.png) | ![Notification shade with radio controls](docs/version-4-ad-hoc-mobile-improvements/chat-shade.png) | ![Wi-Fi networks and signal levels](docs/version-4-ad-hoc-mobile-improvements/wifi.png) |
 
 These previews use synthetic data. Features vary by build profile.
 
-## Try it without a board
+## Get the source
 
-On macOS or Linux, use CMake 3.20 or later, a C/C++ compiler with C99 and
-C++11 support, Python 3.9 or later, and Make or Ninja. The first configure
-downloads a pinned LittleFS release. The [native test guide](docs/native-tests.md#dependencies-and-offline-use)
-also describes offline builds.
+**Jstn OS is distributed as source only.** You build the firmware locally.
+The download excludes compiled firmware, Raspberry Pi images and offline
+map data.
+
+On GitHub, select **Code → Download ZIP** and extract the archive. Open a
+terminal in the folder containing `firmware/platformio.ini`. If you prefer
+Git, use these commands instead.
 
 ```sh
-cmake -S . -B build/native -DCMAKE_BUILD_TYPE=Debug
-cmake --build build/native --parallel 4
-ctest --test-dir build/native --output-on-failure --parallel 4
+git clone https://github.com/Arnoexpdev/jstn-os.git
+cd jstn-os
 ```
 
-Use the [headless runtime](docs/headless-runtime.md) for a scripted session
-or the [Linux desktop preview](docs/desktop-preview.md) for a window with
-keyboard and mouse input. Host tests use simulated hardware.
+From that folder you can [build the firmware](#build-for-the-t-deck-pro)
+or [run the host tests](#try-it-without-a-board). The two builds are
+independent. Neither requires a connected board, SIM, API key or map package.
 
 ## Build for the T-Deck Pro
 
-Run from the repository root. The first build installs toolchains and board
-libraries. Allow several gigabytes of local space.
+On macOS or Linux, start with Python 3 (tested with 3.12), `venv`, `pip`,
+internet access and several gigabytes of free disk space. PlatformIO
+downloads the ESP32-S3 toolchain, Arduino SDK and board libraries on the
+first build. The example selects the Maps profile with GPS, keyboard wake,
+Wi-Fi and Chat.
 
 ```sh
 python3 -m venv .venv
@@ -41,10 +46,37 @@ export PLATFORMIO_SETTING_ENABLE_TELEMETRY=no
 .venv/bin/python -m platformio run -d firmware -e t-deck-pro-maps
 ```
 
-The command builds `firmware/.pio/build/t-deck-pro-maps/firmware.bin`.
-It does not write to a device. Select `t-deck-pro` for the basic
-configuration. Check the [profile list](docs/product-bindings.md) and
-[firmware guide](firmware/README.md) for storage and hardware differences.
+Look for **SUCCESS** and the app image at
+`firmware/.pio/build/t-deck-pro-maps/firmware.bin`. The build leaves the
+board untouched. This file contains only the app. Check the
+[hardware precautions](#before-using-hardware) before installing anything.
+
+To rebuild, run the last command again. In a new terminal, first return
+to the project root and repeat both `export` lines. For the basic profile,
+replace `t-deck-pro-maps` with `t-deck-pro` in the command and output path.
+The [firmware guide](firmware/README.md#build-profiles) explains the
+different storage layouts.
+
+## Try it without a board
+
+This optional path runs tests on your computer using simulated hardware.
+Use CMake 3.20 or later, a C/C++ compiler with C99 and C++11 support,
+Python 3.9 or later, and Make or Ninja on macOS or Linux. The first
+configure downloads a pinned LittleFS release. See the
+[native test guide](docs/native-tests.md#dependencies-and-offline-use)
+for offline builds.
+
+```sh
+cmake -S . -B build/native -DCMAKE_BUILD_TYPE=Debug
+cmake --build build/native --parallel 4
+ctest --test-dir build/native --output-on-failure --parallel 4
+```
+
+Look for **100% tests passed**. Use the [headless runtime](docs/headless-runtime.md)
+to script a session with synthetic messages or try the
+[Linux desktop preview](docs/desktop-preview.md) with keyboard and mouse.
+
+## Feature guides
 
 | Feature | Where to start |
 | --- | --- |
@@ -78,7 +110,7 @@ configuration. Check the [profile list](docs/product-bindings.md) and
 
 ## License
 
-Atlas OS is free software under the [GNU General Public License, version 3 only](LICENSE)
+Jstn OS is free software under the [GNU General Public License, version 3 only](LICENSE)
 (`GPL-3.0-only`). This covers original project code, documentation and artwork
 unless a file or the [third-party notices](THIRD_PARTY_NOTICES.md) specifies
 other terms. The software comes without warranty to the extent permitted by law.

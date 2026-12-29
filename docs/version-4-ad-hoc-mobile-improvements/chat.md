@@ -86,7 +86,7 @@ errors stop the connection immediately.
 
 **The phone stores keys, Wi-Fi passwords and chats unencrypted.** A person
 with device or flash access could recover them. OpenAI's [key safety guidance](https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety)
-recommends keeping keys on a server. Atlas uses on-device storage.
+recommends keeping keys on a server. Jstn OS uses on-device storage.
 Keep the phone and USB computer trusted. Never
 put a key in the firmware, chat, source tree, terminal command or serial log.
 
@@ -110,8 +110,9 @@ put a key in the firmware, chat, source tree, terminal command or serial log.
    ```
 
    The [helper](../../tools/import_chat_key.py) automatically selects a
-   single AtlasOS Gadget. If detection fails, check that the phone is
-   awake and booted. Disconnect other AtlasOS phones. To specify a port
+   single `Jstn OS Gadget`. It also recognizes the previous USB name and
+   stops if it finds more than one matching phone. If detection fails, check
+   that the phone is awake and disconnect other phones. To specify a port
    manually, run `.venv/bin/python -m serial.tools.list_ports -v` and insert
    the phone's actual port immediately after `import_chat_key.py`.
 

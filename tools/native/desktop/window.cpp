@@ -2,7 +2,7 @@
 
 namespace desktop {
 Window::Window(int w, int h, int lw, int lh)
-    : window(SDL_CreateWindow("Atlas OS", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED,
+    : window(SDL_CreateWindow("Jstn OS", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED,
                               w, h, SDL_WINDOW_RESIZABLE | SDL_WINDOW_ALLOW_HIGHDPI),
              SDL_DestroyWindow), logicalWidth(lw), logicalHeight(lh) {}
 

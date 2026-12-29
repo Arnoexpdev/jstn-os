@@ -569,7 +569,7 @@
     },
     {
       "path": "drivers/tca8418/keyboard.h",
-      "sha256": "43cd75aaa2c9496498330587e27bc40acb5c5dad4d773c03ea47b8cfb6155052"
+      "sha256": "3fa01e2452d434bc595cb05bd51b8a090a5b910b76bf05d73a9ccea721c6387f"
     },
     {
       "path": "os/hal/touch.h",

@@ -105,7 +105,7 @@ def build():
         shutil.copyfileobj(stream, root, 1048576)
     files = make()
     names = inspect(files)
-    image = Path("atlas.img")
+    image = Path("jstn-os.img")
     with image.open("xb") as out, base.open("rb") as stream, open("root.img", "rb") as root:
         for _ in range(ROOT // 1048576):
             out.write(stream.read(1048576))
@@ -114,7 +114,7 @@ def build():
     table = json.loads(run("sfdisk", "--json", image))["partitiontable"]
     require([(p["start"], p["size"], p["type"]) for p in table["partitions"]] ==
             [(16384, 1048576, "c"), (1064960, 4292608, "83")], "partition layout")
-    fat = "atlas.img@@" + str(BOOT)
+    fat = str(image) + "@@" + str(BOOT)
     boot = {}
     for name in ["config.txt", "cmdline.txt", "kernel8.img", "bcm2710-rpi-3-b-plus.dtb",
                  "start.elf", "fixup.dat", "overlays/vc4-kms-v3d.dtbo"]:

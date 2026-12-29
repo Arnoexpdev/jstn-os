@@ -1,4 +1,4 @@
-# Atlas OS firmware for the T-Deck Pro
+# Jstn OS firmware for the T-Deck Pro
 
 See the [project license](../LICENSE) and [firmware distribution review](../THIRD_PARTY_NOTICES.md#t-deck-pro-firmware).
 Keep locally built firmware private while the SDK source requirements remain unresolved.
@@ -245,25 +245,29 @@ and the status bar share the same battery readings.
 [TI BQ27220 reference](https://www.ti.com/lit/ug/sluubd4a/sluubd4a.pdf)
 · [TI BQ25896 datasheet](https://www.ti.com/lit/ds/symlink/bq25896.pdf)
 
-## Build on Linux
+## Build profiles
 
-From the Atlas OS repository root, use Python 3 with venv and pip. The first
-build downloads toolchain packages into the project-local cache and needs
-approximately 2.5 GB of available disk space.
+Follow the [build instructions for macOS and Linux](../README.md#build-for-the-t-deck-pro)
+from the repository root. The example explicitly selects `t-deck-pro-maps`.
+Omitting `-e` selects the basic profile set in [platformio.ini](platformio.ini).
 
-```bash
-python3 -m venv .venv
-.venv/bin/python -m pip install 'platformio==6.1.19'
-export PLATFORMIO_CORE_DIR="$PWD/.pio/core"
-export PLATFORMIO_SETTING_ENABLE_TELEMETRY=no
-.venv/bin/python -m platformio run -d firmware
+| Profile | Features | Flash layout |
+| --- | --- | --- |
+| `t-deck-pro-maps` | Maps, GPS, keyboard wake, USB Gadget, Wi-Fi and Chat | [Records layout](partitions/records.csv) with a 512 KiB `atlasdata` partition |
+| `t-deck-pro` | Basic board build | Arduino `default_16MB.csv` from the [board definition](boards/jstn-os-t-deck-pro.json) |
+
+To build the basic profile after setup, run this from the same terminal.
+
+```sh
+.venv/bin/python -m platformio run -d firmware -e t-deck-pro
 ```
 
-The build produces `firmware/.pio/build/t-deck-pro/firmware.bin`, plus the
-ELF, bootloader and partition table. The basic board configuration matches
-the ESP32-S3, 16 MB flash and native USB interface. For the Maps and Chat
-profile, add `-e t-deck-pro-maps` to the build command. Read the
-[hardware cautions](../README.md#before-using-hardware) before installing.
+Each profile has its own `firmware/.pio/build/<profile>/` directory.
+Keep the app (`firmware.bin`), debug symbols (`firmware.elf`), bootloader
+and partition table from the same build together locally. Changing the
+build profile on your computer leaves the board's flash layout unchanged.
+Read the [hardware precautions](../README.md#before-using-hardware) before
+installing an app built for a different layout.
 
 ## Sleep with SMS enabled
 
@@ -522,10 +526,10 @@ return success only if NVS accepts the blob and commits the change.
 The adapter leaves unrelated namespaces and the partition layout alone.
 [ESP-IDF 4.4.6 NVS API](https://docs.espressif.com/projects/esp-idf/en/v4.4.6/esp32s3/api-reference/storage/nvs_flash.html)
 
-## AtlasOS 002 structured diagnostics
+## Jstn OS 002 structured diagnostics
 
 The regular build identifies the 002 metrics checkpoint as
-`Atlas OS 002 Metrics checkpoint 1`. Structured USB records use
+`Jstn OS 002 Metrics checkpoint 1`. Structured USB records use
 monotonic `uptime_ms`, severity, component, event and a numeric detail.
 For example, the boot detail is the SDK reset reason. Input activity appears
 only when building with `-DATLAS_DIAGNOSTICS_DEBUG`, and its detail records
@@ -557,7 +561,7 @@ g++ -std=c++11 -Wall -Wextra -Werror -fsanitize=undefined,bounds \
 UBSAN_OPTIONS=halt_on_error=1 "$atlas_log_test_dir/crash-report-test"
 ```
 
-## AtlasOS 002 crash recovery
+## Jstn OS 002 crash recovery
 
 The regular firmware checks the SDK crash slot once at boot. A single
 bounded `crash` USB line waits for transmit capacity in the main loop.
@@ -599,7 +603,7 @@ regular firmware and verify that the same serial input leaves it running.
 The host crash-report test covers malformed identities, missing reports,
 provenance formatting and buffer limits.
 
-## AtlasOS 002 PSRAM qualification probes
+## Jstn OS 002 PSRAM qualification probes
 
 The opt-in builds run the normal Home application and emit
 `PSRAM_CONFIG` and `PSRAM_TEST` lines over USB. They use the regular project
@@ -630,7 +634,7 @@ a peripheral. PSRAM initialization is opt-in through the probe
 environments. Apply an allocation policy to
 individual app buffers only after measuring them. [Espressif external RAM restrictions](https://docs.espressif.com/projects/esp-idf/en/v4.4.6/esp32s3/api-guides/external-ram.html#restrictions)
 
-## AtlasOS 002 runtime measurements
+## Jstn OS 002 runtime measurements
 
 `t-deck-pro-metrics` runs the regular app with periodic USB metrics.
 The regular build reports the same metrics when System Statistics is
@@ -680,7 +684,7 @@ SHA-256. When checking a physical cold boot or battery wake, retain the
 previous phase's capture before power cycling. The run log stores actual
 results and the task records evidence that still needs hardware.
 
-## AtlasOS 002 display worker
+## Jstn OS 002 display worker
 
 The normal shell submits frame generations to a single FreeRTOS panel owner.
 The owner keeps the only GxEPD2 framebuffer. It takes a private copy of the
@@ -717,7 +721,7 @@ Measure chip-select and clock timing on the board before enabling SD
 coexistence. The worker owns the panel across the frame, including BUSY
 waits, while the driver leases the bus for individual transfers.
 
-From the Atlas OS Git root, run the snapshot and completion host check.
+From the Jstn OS Git root, run the snapshot and completion host check.
 
 ```bash
 atlas_render_test_dir=$(mktemp -d)
@@ -734,7 +738,7 @@ battery sleep, key wake, shutdown, USB recovery, and an isolated BUSY
 timeout. Confirm that timeout leaves the device awake and powered, and
 that the next valid full update recovers.
 
-## AtlasOS 002 storage probe
+## Jstn OS 002 storage probe
 
 Build the isolated `t-deck-pro-storage-probe` environment. It uses the regular partition
 table and the 002-11 panel worker. It keeps cellular disabled and skips
@@ -780,7 +784,7 @@ exclusive chip selects and locate SD clocks within the panel BUSY
 interval. Compare current with the card absent, present idle, and
 reading if a meter is available.
 
-## AtlasOS 002 bounded record store
+## Jstn OS 002 bounded record store
 
 The record store adds single-owner contact and
 SMS collections. Each mutation validates and streams the previous
@@ -822,7 +826,7 @@ g++ -std=c++11 "${atlas_store_flags[@]}" -Werror -I "$atlas_lfs_src" \
 "$atlas_store_test_dir/record-store-test"
 ```
 
-## AtlasOS 002 legacy migration and candidate record layout
+## Jstn OS 002 legacy migration and candidate record layout
 
 The migration coordinator handles
 an explicitly mounted LittleFS destination. It reads three production
@@ -866,7 +870,7 @@ The synthetic test command above also exercises V1 and V2 SMS
 migration, interrupted retries, destination conflicts, incomplete
 commits, and preservation of the source NVS bytes.
 
-## AtlasOS 002 archive, diagnostic export and cellular fixtures
+## Jstn OS 002 archive, diagnostic export and cellular fixtures
 
 The archive fixture uses an internal journal and an explicitly
 identified destination. It verifies a committed copy before a
@@ -955,7 +959,7 @@ keeps the previous report under a backup suffix. The synthetic journal
 and retirement state live in RAM for this bench. They do not authorize
 the same reclaim sequence for live contacts or SMS.
 
-## AtlasOS 002 modem transaction ownership
+## Jstn OS 002 modem transaction ownership
 
 The regular modem UART assigns commands to session or SMS ownership.
 Command finals release ownership before follow-up commands. Stored-SMS

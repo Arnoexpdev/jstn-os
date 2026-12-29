@@ -1,5 +1,5 @@
 {
-  "name": "LilyGO T-Deck Pro (Atlas OS boot probe)",
+  "name": "LilyGO T-Deck Pro (Jstn OS boot probe)",
   "vendor": "LilyGO",
   "url": "https://wiki.lilygo.cc/products/t-deck-series/t-deck-pro/",
   "frameworks": ["arduino"],

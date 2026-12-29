@@ -14,7 +14,7 @@ from import_chat_key import provision
 
 class CommandTests(unittest.TestCase):
     def setUp(self):
-        self.phone = Mock(vid=0x303A, pid=0x1001, product="AtlasOS Gadget", device="phone")
+        self.phone = Mock(vid=0x303A, pid=0x1001, product="Jstn OS Gadget", device="phone")
         self.devices = self.start_patch(helper.list_ports, "comports", return_value=[self.phone])
         self.open_port = self.start_patch(helper.serial, "Serial")
         self.port = self.open_port.return_value.__enter__.return_value
@@ -53,12 +53,19 @@ class CommandTests(unittest.TestCase):
         self.assertIn("confirmed", self.output.getvalue())
         self.assertNotIn(self.key, self.output.getvalue())
 
+    def test_legacy_usb_name_and_mixed_devices(self):
+        legacy = Mock(vid=0x303A, pid=0x1001, product="AtlasOS Gadget", device="legacy")
+        self.devices.return_value = [legacy]
+        self.assertEqual(helper.detect_phone(), "legacy")
+        self.devices.return_value.append(self.phone)
+        self.fails_before_prompt("Multiple Jstn OS phones")
+
     def test_no_guessing_device(self):
         self.devices.return_value = [Mock(vid=0x303A, pid=0x1001, product="Bootloader"),
-                                     Mock(vid=1, pid=2, product="AtlasOS Gadget")]
-        self.fails_before_prompt("No AtlasOS phone")
+                                     Mock(vid=1, pid=2, product="Jstn OS Gadget")]
+        self.fails_before_prompt("No Jstn OS phone")
         self.devices.return_value = [self.phone, self.phone]
-        self.fails_before_prompt("Multiple AtlasOS phones")
+        self.fails_before_prompt("Multiple Jstn OS phones")
         self.open_port.assert_not_called()
 
     def test_bad_explicit_port(self):

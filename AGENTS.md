@@ -1,4 +1,4 @@
-# Working on Atlas OS
+# Working on Jstn OS
 
 Read the [project overview](README.md) and the relevant feature guide before
 editing. Keep app logic and portable services separate from board-specific

@@ -9,10 +9,9 @@ Wait for **USB active** before typing. The host needs standard USB HID
 support. A phone or tablet also needs USB host mode and a suitable cable
 or adapter. A charger alone leaves the app waiting.
 
-![Home and Gadget with no host, USB ready, active trackpad and selected Shift and Cmd](gadget.png)
+![Extras and Gadget with no host, USB ready, active trackpad and selected Shift and Cmd](gadget.png)
 
-These earlier previews show Home before Maps was added. They use the
-shared 240 × 320 painter with synthetic status data.
+These previews use the shared 240 × 320 painter with synthetic status data.
 Selecting the app, plugging in and restarting all leave forwarding off.
 The host can see a keyboard and mouse even while stopped. Some mobile
 hosts may hide their software keyboard when a USB keyboard is present.

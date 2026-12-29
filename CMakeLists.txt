@@ -4,7 +4,7 @@ if(CMAKE_SOURCE_DIR STREQUAL CMAKE_BINARY_DIR)
   message(FATAL_ERROR "Use a separate build directory: cmake -S . -B build/native")
 endif()
 
-project(AtlasOSNativeTests LANGUAGES C CXX)
+project(JstnOSNativeTests LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 11)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)

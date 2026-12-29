@@ -62,15 +62,15 @@ constexpr bool kStructuredLogging = false;
 constexpr bool kStructuredLogging = true;
 #endif
 #if defined(ATLAS_CRASH_BENCH)
-constexpr char kBuildId[] = "Atlas OS 002 Crash bench";
+constexpr char kBuildId[] = "Jstn OS 002 Crash bench";
 #elif defined(ATLAS_PSRAM_PROBE)
-constexpr char kBuildId[] = "Atlas OS 002 PSRAM probe";
+constexpr char kBuildId[] = "Jstn OS 002 PSRAM probe";
 #elif defined(ATLAS_METRICS_PERIODIC)
-constexpr char kBuildId[] = "Atlas OS 002 Metrics checkpoint 1";
+constexpr char kBuildId[] = "Jstn OS 002 Metrics checkpoint 1";
 #elif defined(ATLAS_LITTLEFS_PRODUCTION)
-constexpr char kBuildId[] = "Atlas OS 002 LittleFS production storage";
+constexpr char kBuildId[] = "Jstn OS 002 LittleFS production storage";
 #else
-constexpr char kBuildId[] = "Atlas OS 002 checkpoint 20 (legacy storage)";
+constexpr char kBuildId[] = "Jstn OS 002 checkpoint 20 (legacy storage)";
 #endif
 #ifdef ATLAS_DIAGNOSTICS_DEBUG
 diagnostics::Log logEvents{diagnostics::Level::debug};
@@ -429,7 +429,7 @@ void readSmsBench() {
           Serial.println("sms bench command refused");
         }
       } else if (!overflow && std::strcmp(command, "send") == 0 && smsEnabled && !smsRequested) {
-        smsRequested = smsService.requestSend(smsPeer, "Atlas OS Messages test");
+        smsRequested = smsService.requestSend(smsPeer, "Jstn OS Messages test");
         Serial.printf("sms bench request=%d\n", smsRequested);
       } else if (!overflow && std::strncmp(command, "scan ", 5) == 0 && smsEnabled) {
         char* end = nullptr;

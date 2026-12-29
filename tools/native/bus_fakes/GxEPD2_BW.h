@@ -7,7 +7,7 @@ struct GxEPD2_310_GDEQ031T10 {
   void selectSPI(SPIClass& bus,SPISettings s) { assert(&bus==&SPI && !busfixture::locked);busfixture::log("panel.select",s.hz,s.order,s.mode); }
   void setBusyCallback(void (*fn)(const void*)) { busfixture::busyCallback=fn; }
 };
-// Records the Atlas/library boundary; it does not emulate vendor internal SPI.begin.
+// Records the application/library boundary; it does not emulate vendor internal SPI.begin.
 template<class Driver,int Height> struct GxEPD2_BW {
   Driver epd2;
   explicit GxEPD2_BW(Driver d):epd2(d) {}

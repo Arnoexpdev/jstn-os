@@ -107,7 +107,7 @@ int main(int argc, char** argv) {
   preview::MapPort mapPreview;
   maps::port() = &mapPreview;
   runtime::start<NativeRuntimeBinding>();
-  std::cout << "Atlas headless: synthetic input/clock/frames, modem and power unavailable\n";
+  std::cout << "Jstn OS headless: synthetic input/clock/frames, modem and power unavailable\n";
   std::string line;
   int result = 0;
   while (std::getline(std::cin, line)) {

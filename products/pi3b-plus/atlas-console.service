@@ -1,5 +1,5 @@
 [Unit]
-Description=Atlas read-only diagnostics on tty2
+Description=Jstn OS read-only diagnostics on tty2
 After=systemd-sysusers.service
 Conflicts=getty@tty2.service
 

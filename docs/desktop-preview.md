@@ -1,6 +1,6 @@
 # Linux desktop preview
 
-The optional SDL2 preview runs the shared Atlas startup, tick, input dispatcher
+The optional SDL2 preview runs the shared Jstn OS startup, tick, input dispatcher
 and painter. It uses a monotonic clock and private Linux storage. Modem, voice,
 Wi-Fi, Bluetooth, battery readings and power operations are unavailable. The
 [status bar](../firmware/README.md#status-bar) shows a dash for cellular,
@@ -55,7 +55,7 @@ environment using Debian packages. Build with the desktop directory as the
 context. The image contains tooling only. Package repositories can change.
 
 ```sh
-docker build --platform linux/amd64 -t atlasos-preview:003-21 tools/native/desktop
+docker build --platform linux/amd64 -t jstn-os-preview:003-21 tools/native/desktop
 ```
 
 Inside that environment mount the repository read-only at /src, a writable

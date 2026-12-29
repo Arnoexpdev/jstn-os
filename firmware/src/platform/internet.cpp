@@ -362,7 +362,7 @@ class Device final : public Port {
     running = xTaskCreatePinnedToCore([](void* arg) {
       static_cast<Transfer*>(arg)->run();
       vTaskDelete(nullptr);
-    }, "atlas-chat", 16384, &transfer, 1, nullptr, 0) == pdPASS;
+    }, "jstn-chat", 16384, &transfer, 1, nullptr, 0) == pdPASS;
     if (!running) {
       wipe(transfer.key, sizeof transfer.key);
       wipe(transfer.body, sizeof transfer.body);

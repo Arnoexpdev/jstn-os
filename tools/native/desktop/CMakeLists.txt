@@ -1,5 +1,5 @@
 if(NOT CMAKE_SYSTEM_NAME STREQUAL "Linux")
-  message(FATAL_ERROR "Atlas desktop requires Linux")
+  message(FATAL_ERROR "Jstn OS desktop requires Linux")
 endif()
 find_package(SDL2 2.26 CONFIG REQUIRED)
 add_library(atlas_window STATIC window.cpp)

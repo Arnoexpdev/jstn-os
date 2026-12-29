@@ -57,7 +57,7 @@ with tempfile.TemporaryDirectory() as directory:
             app = subprocess.Popen([sys.argv[1], *paths, *logical], stdout=out,
                                    env=dict(os.environ, ATLAS_PREVIEW_TRACE="1"))
         try:
-            win = x("search", "--sync", "--onlyvisible", "--name", "^Atlas OS$").splitlines()[0]
+            win = x("search", "--sync", "--onlyvisible", "--name", "^Jstn OS$").splitlines()[0]
             x("windowfocus", win)
             page("Home", 0)
             time.sleep(0.25)

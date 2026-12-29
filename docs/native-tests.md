@@ -156,7 +156,7 @@ That directory must contain `lfs.c`, `lfs.h`, `lfs_util.c`, `lfs_util.h`, and
 With the default download already populated in the same build directory,
 `-DFETCHCONTENT_FULLY_DISCONNECTED=ON` permits subsequent offline configures.
 For an empty cache, use `ATLAS_LITTLEFS_SOURCE_DIR` instead. Upstream CMake build
-rules are not executed; Atlas selects the C files explicitly.
+rules are not executed. Jstn OS selects the C files explicitly.
 
 ## Suite and sanitizer parity
 
@@ -219,12 +219,12 @@ configure's `build/native/_deps/atlas_littlefs-src` is also suitable if present.
 ```bash
 atlas_lfs_src="/absolute/path/to/littlefs-2.9.3"
 mkdir -p build/linux
-docker build --tag atlasos-native-check:003-03 tools/native
+docker build --tag jstn-os-native-check:003-03 tools/native
 docker run --rm --network none --user "$(id -u):$(id -g)" \
   --mount "type=bind,source=$PWD,target=/src,readonly" \
   --mount "type=bind,source=$PWD/build/linux,target=/work" \
   --mount "type=bind,source=$atlas_lfs_src,target=/deps,readonly" \
-  atlasos-native-check:003-03 bash -c '
+  jstn-os-native-check:003-03 bash -c '
     set -e
     cmake -S /src -B /work -G Ninja -DCMAKE_BUILD_TYPE=Debug \
       -DATLAS_LITTLEFS_SOURCE_DIR=/deps

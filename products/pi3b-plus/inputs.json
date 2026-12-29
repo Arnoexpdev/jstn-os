@@ -1,14 +1,14 @@
 {
   "product": {
-    "atlas.service": "3977726e7ca22d5fe18fd16d405070604278384be134a564538498700aff9024",
-    "atlas-console.service": "092820dfc46ed624007fdeb6aa37416f9a9a073d6535553eb88540ef599e1593",
+    "atlas.service": "a0fcf16fe7a3e9d7cc5d2ee8c8dd774e7c7e49cbed3ae8ebf2bb73428e176c87",
+    "atlas-console.service": "41d30d22ceb43216acd3d3d5e5119e6f596d6b1115247f9936c3c4afc2f44014",
     "atlas-journal.conf": "b86aaef6227a5824e04d89c3ce772d8479fadd5e6a1e13d908cce627bfd5f7cc",
-    "atlas.conf": "8122d1876275c3cc51367649fd4fb9028f8cf605d6e9b69358c18f887cf025b8",
+    "atlas.conf": "6a06e3f9ba40606202e91b1f1d5d8f49ffc65d8e4c959b2fe387845d77ccf011",
     "runtime.lock.json": "e682be09421408cc44930fa749fae5f71c511fc96a3ae9148f414802b6879406",
     "builder-packages.lock": "551be1835bc66765d49149311fb89e5bfb200f9089b8b79158b7bc670a22b48a",
-    "Dockerfile": "ba0bdde1b9630fbaeb7f284e59b57a83c786ae2db73b55853f4c5eed238bcee0",
-    "image.py": "7af6f242a44faf7addbceb96664917e31b22c6856fc52008dc97f76b59f2b673",
+    "Dockerfile": "6f3c371734bdb77271dcc2e8683ee135ebbb6c06da1fb1fc06f4978412b9e478",
+    "image.py": "3ddd48c73212523a272761cfb2e218b661ab4388b2b22fcb0b20efeb7e04c5f3",
     "bundle.py": "14684a03e44cdb4e73ac96b78788756620a84962263a9e84046835bef28798ef",
-    "console.sh": "baddbfa2418cd1b27f6dc0ff1f4987184aa52715bcfc1d63576b7caf941cce51"
+    "console.sh": "e8e7346734e28d3accc7aac7dab477a204913c7aa04980c2a6e7120a00b50b76"
   }
 }

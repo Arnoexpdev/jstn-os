@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
      width="1104" height="1592" viewBox="0 0 552 796" role="img" aria-labelledby="title desc">
-  <title id="title">Atlas OS notification shade proposal</title>
+  <title id="title">Jstn OS notification shade proposal</title>
   <desc id="desc">Four monochrome 240 by 320 mockups. Home has a one-line clock.
   The shade shows Thursday, 24 December 2026, Power, separate Wi-Fi, Bluetooth and
   Cellular switches and two unread messages. Turning each radio off leaves the
@@ -114,7 +114,7 @@
     <text y="-15" class="number">01</text>
     <text x="23" y="-15" class="heading">HOME</text>
     <use xlink:href="#online"/>
-    <text x="12" y="54" class="large">Atlas OS 001</text>
+    <text x="12" y="54" class="large">Jstn OS 001</text>
     <text x="12" y="68">Touch or W/S + Enter</text>
     <use xlink:href="#app" y="77"/>
     <text x="23" y="97">Messages</text>

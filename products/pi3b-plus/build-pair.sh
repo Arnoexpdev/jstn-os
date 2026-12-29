@@ -9,7 +9,7 @@ product=$(cd "$(dirname "$0")" && pwd -P)
 for input in base.img atlas_desktop; do
     test -f "$work/$input" && test ! -L "$work/$input" || exit 2
 done
-builder=atlasos-pi-tools:003-32
+builder=jstn-os-pi-tools:003-32
 id=$(docker image inspect --format '{{.Id}}' "$builder")
 test "$id" = sha256:75402b733bdaf569186ea6139beab21d714747db52a7f3705e5384d40aa05b5d
 test ! -e "$work/A" && test ! -e "$work/B" || exit 2
@@ -27,5 +27,5 @@ for name in A B; do
     tail -1 "$out/build.log"
 done
 cmp "$work/A/build/manifest.json" "$work/B/build/manifest.json"
-cmp "$work/A/build/atlas.img" "$work/B/build/atlas.img"
+cmp "$work/A/build/jstn-os.img" "$work/B/build/jstn-os.img"
 echo 'Both manifests and images are byte-identical.'

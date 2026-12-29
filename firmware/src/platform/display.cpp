@@ -112,7 +112,7 @@ void showBenchPattern(unsigned frame, const char* input) {
 
     panel.setTextSize(2);
     panel.setCursor(26, 80);
-    panel.print("Atlas OS 001");
+    panel.print("Jstn OS 001");
     panel.setTextSize(1);
     panel.setCursor(26, 107);
     panel.print("Display test ");

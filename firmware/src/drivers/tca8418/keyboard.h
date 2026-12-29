@@ -16,7 +16,7 @@ class Driver {
   bool setup() {
     available = Port::begin(Layout::address) && Port::matrix(Layout::rows, Layout::columns);
     if (available) {
-      // The library enables GPIO events on every pin. Atlas uses only the
+      // The library enables GPIO events on every pin. This driver uses only the
       // key matrix and shares the FIFO with those unused GPIO inputs.
       Port::disableInterrupts();
       Port::writeRegister(gpioEvents1, 0);
