@@ -26,10 +26,29 @@ pixel-review/
 *.dSYM/
 *.osm.pbf
 
+# Local state from the Linux preview and headless sessions
+*.[bB][lL][oO][bB]
+*.[rR][eE][cC]
+*.[tT][mM][pP]
+archive.jrn
+ARCHIVE.JRN
+
+# Copied SD contents and standalone archive and diagnostic exports
+AT15B001/
+at15b001/
+*.[aA][rR][cC]
+media.id
+MEDIA.ID
+diag-[0-9].txt
+DIAG-[0-9].TXT
+*.BAK
+
 # Credentials, local device state and recovery material
 .env
 .env.*
 .envrc
+.secrets
+.secrets.*
 .aws/
 .ssh/
 *.key
@@ -38,8 +57,18 @@ pixel-review/
 *.pfx
 credentials*.json
 secrets.*
+api-key.txt
+api_key.txt
+keys.json
 *.log
 *.dump
+*.raw
+*.vcf
+*.gpx
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
 *.core
 *.bak
 *.bundle

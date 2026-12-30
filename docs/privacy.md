@@ -26,6 +26,40 @@ Full flash backups can contain contacts, messages, keys, conversations,
 network credentials and saved locations. Keep them private. Treat diagnostic
 logs and crash reports as sensitive even if a screen looked empty.
 
+## Before sharing source
+
+Keep live data outside the checkout. The [ignore rules](../.gitignore)
+cover common files even if you copy them into a different directory.
+
+- [Linux storage](private-storage.md) writes `.blob` and `.rec` files.
+  An interrupted save can leave the same data in a `.tmp` file.
+- The [SD fixture](../firmware/README.md#jstn-os-002-archive-diagnostic-export-and-cellular-fixtures)
+  uses `AT15B001`. Keep the entire directory private, including `media.id`,
+  `.arc` files and `diag-0.txt` or similar exports.
+
+Before committing, review the paths and staged contents locally.
+
+```sh
+git status --short --untracked-files=all
+git diff --cached
+git ls-files --cached --ignored --exclude-per-directory=.gitignore
+```
+
+The last command lists tracked files that match ignore rules. Review any
+output before sharing. Check screenshots for visible data and embedded
+metadata. If a credential has been committed, revoke it and review the
+affected history. Adding an ignore rule cannot remove previous copies.
+
+To package a reviewed commit, run this from the repository root and choose
+a new output filename outside the checkout.
+
+```sh
+git archive --format=zip --prefix=jstn-os/ -o ../jstn-os-source.zip HEAD
+```
+
+This includes tracked files from that commit and leaves out local edits,
+untracked files and the Git history.
+
 ## Reporting a bug
 
 Include the profile, hardware revision, power source, simulated or observed
